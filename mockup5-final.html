@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center - Final</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg: #0b0b0f;
+            --surface: #13131a;
+            --surface-alt: #1a1a24;
+            --border: #25252f;
+            --text: #e8e8ed;
+            --text-dim: #6b6b7b;
+            --accent: #6ee7b7;
+            --accent-dim: #065f46;
+            --high: #fb7185;
+            --medium: #fcd34d;
+            --low: #67e8f9;
+            --star: #fbbf24;
+            --email: #ea4335;
+        }
+        
+        body {
+            font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.4;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 12px 16px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .brand-mark {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .brand-text {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .header-mode {
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 2px 6px;
+            background: var(--surface-alt);
+            border-radius: 3px;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .header-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 3px 8px;
+            font-size: 9px;
+            font-family: inherit;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .header-btn:hover {
+            background: var(--surface-alt);
+            color: var(--text);
+        }
+        
+        .header-btn.primary {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Top Strip with Battery */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 6px 0;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .system-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 10px;
+        }
+        
+        .sys-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-dim);
+        }
+        
+        .sys-bar {
+            width: 35px;
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .sys-fill {
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .sys-fill.warning { background: var(--medium); }
+        .sys-fill.critical { background: var(--high); }
+        
+        .multi-clock {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .clock-item {
+            text-align: right;
+        }
+        
+        .clock-label {
+            font-size: 7px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+        
+        .clock-time-small {
+            font-size: 11px;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .clock-manage-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 5px;
+            font-size: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        /* Battery Alert */
+        .battery-alert {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: var(--surface);
+            border: 1px solid var(--medium);
+            color: var(--medium);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            z-index: 200;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Pinned Timer */
+        .pinned-timer {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            margin-bottom: 6px;
+            background: var(--surface);
+            border: 1px solid var(--accent-dim);
+            border-radius: 4px;
+            font-size: 10px;
+        }
+        
+        .pinned-timer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        
+        .pinned-label {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-size: 9px;
+        }
+        
+        .pinned-task-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .pinned-timer-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .pinned-time {
+            font-variant-numeric: tabular-nums;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .pinned-timer-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 10px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .pinned-timer-btn:hover {
+            background: var(--surface-alt);
+            color: var(--accent);
+        }
+        
+        /* Section Base */
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin-bottom: 6px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        
+        .section-header:hover {
+            background: var(--surface-alt);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+        }
+        
+        .section-icon {
+            width: 5px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+        
+        .section-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-count {
+            font-size: 9px;
+            padding: 2px 6px;
+            background: var(--surface-alt);
+            border-radius: 8px;
+            color: var(--text-dim);
+        }
+        
+        .section-toggle {
+            font-size: 8px;
+            color: var(--text-dim);
+            transition: transform 0.2s;
+        }
+        
+        .section.collapsed .section-toggle {
+            transform: rotate(-90deg);
+        }
+        
+        .section.collapsed .section-content {
+            display: none;
+        }
+        
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-tab {
+            padding: 5px 10px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .section-tab:hover {
+            color: var(--text);
+            background: var(--surface-alt);
+        }
+        
+        .section-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        
+        .section-tab-panel {
+            padding: 8px 12px;
+        }
+        
+        /* Todo Input & Toolbar */
+        .todo-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .todo-input-row {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+        }
+        
+        .todo-input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-size: 10px;
+            color: var(--text);
+            font-family: inherit;
+        }
+        
+        .todo-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .todo-add-btn {
+            background: var(--accent-dim);
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            padding: 4px 10px;
+            font-size: 9px;
+            color: var(--accent);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .todo-filters {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .todo-filter-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .todo-filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Todos */
+        .todo-item {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            border-radius: 3px;
+            margin-bottom: 3px;
+        }
+        
+        .todo-item:hover {
+            background: var(--surface-alt);
+        }
+        
+        .todo-item.selected {
+            outline: 1px solid var(--accent);
+        }
+        
+        .todo-main-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 8px;
+            cursor: pointer;
+        }
+        
+        .todo-toggle {
+            border: none;
+            background: none;
+            color: var(--text-dim);
+            font-size: 8px;
+            cursor: pointer;
+            padding: 0;
+            width: 10px;
+            transform: rotate(-90deg);
+            transition: transform 0.2s;
+        }
+        
+        .todo-item.expanded .todo-toggle {
+            transform: rotate(0deg);
+        }
+        
+        .todo-status {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            cursor: pointer;
+        }
+        
+        .todo-status.in-progress { border-color: var(--accent); color: var(--accent); }
+        .todo-status.done { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+        .todo-status.blocked { border-color: var(--high); color: var(--high); }
+        
+        .todo-title {
+            flex: 1;
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .todo-indicators {
+            display: flex;
+            gap: 3px;
+            font-size: 9px;
+        }
+        
+        .todo-indicator {
+            opacity: 0.6;
+        }
+        
+        .todo-priority {
+            font-size: 8px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        
+        .todo-priority.high { background: rgba(251, 113, 133, 0.2); color: var(--high); }
+        .todo-priority.medium { background: rgba(252, 211, 77, 0.2); color: var(--medium); }
+        .todo-priority.low { background: rgba(103, 232, 249, 0.2); color: var(--low); }
+        
+        .todo-controls {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .todo-ctrl {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1px 4px;
+            font-size: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .todo-ctrl:hover { background: var(--surface-alt); color: var(--accent); }
+        .todo-ctrl.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+        
+        .todo-timer {
+            font-size: 10px;
+            padding: 2px 6px;
+            background: var(--surface);
+            border-radius: 3px;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
+            min-width: 50px;
+            text-align: right;
+        }
+        
+        .todo-timer.running {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        
+        .todo-reorder {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .todo-reorder-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 8px;
+            padding: 0;
+            line-height: 1;
+        }
+        
+        .todo-reorder-btn:hover { color: var(--accent); }
+        
+        .todo-menu {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 10px;
+            padding: 0 4px;
+            opacity: 0.5;
+        }
+        
+        .todo-item:hover .todo-menu { opacity: 1; }
+        
+        .todo-details {
+            display: none;
+            font-size: 10px;
+            color: var(--text-dim);
+            padding: 4px 8px 8px 36px;
+            border-top: 1px dashed var(--border);
+        }
+        
+        .todo-item.expanded .todo-details {
+            display: block;
+        }
+        
+        .todo-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        
+        .label-tag {
+            padding: 1px 5px;
+            background: var(--surface-alt);
+            border-radius: 2px;
+            font-size: 9px;
+            cursor: pointer;
+        }
+        
+        .label-tag.active {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        
+        .todo-notes {
+            font-size: 10px;
+            line-height: 1.4;
+        }
+        
+        .todo-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .ghost-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 9px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .ghost-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* ===== SUBTASK STYLES ===== */
+        
+        /* Subtask indentation levels */
+        .todo-item[data-level="1"] { margin-left: 20px; }
+        .todo-item[data-level="2"] { margin-left: 40px; }
+        .todo-item[data-level="3"] { margin-left: 60px; }
+        
+        /* Subtask connector line */
+        .todo-item[data-level="1"]::before,
+        .todo-item[data-level="2"]::before,
+        .todo-item[data-level="3"]::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            width: 8px;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .todo-item[data-level] {
+            position: relative;
+            border-left: 1px solid var(--border);
+            margin-left: 20px;
+            padding-left: 2px;
+        }
+        
+        /* Progress bar for parent tasks */
+        .todo-progress {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-right: 6px;
+        }
+        
+        .todo-progress-bar {
+            width: 40px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .todo-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .todo-progress-text {
+            font-size: 8px;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
+            min-width: 24px;
+        }
+        
+        /* Add subtask button */
+        .todo-add-subtask {
+            background: none;
+            border: 1px dashed var(--border);
+            border-radius: 2px;
+            padding: 1px 5px;
+            font-size: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+            margin-left: 4px;
+        }
+        
+        .todo-add-subtask:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            border-style: solid;
+        }
+        
+        /* Parent task with incomplete subtasks - blocked from completion */
+        .todo-item.has-subtasks .todo-status {
+            cursor: not-allowed;
+        }
+        
+        .todo-item.has-subtasks.all-done .todo-status {
+            cursor: pointer;
+        }
+        
+        /* Drag and drop visual feedback */
+        .todo-item.drag-over {
+            outline: 2px dashed var(--accent);
+            outline-offset: 2px;
+            background: var(--accent-dim);
+        }
+        
+        .todo-item.drag-over-above {
+            border-top: 2px solid var(--accent);
+        }
+        
+        .todo-item.drag-over-above::before {
+            content: '↑ Drop here to make sibling';
+            position: absolute;
+            top: -16px;
+            left: 10px;
+            font-size: 8px;
+            color: var(--accent);
+            background: var(--surface);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+        
+        .todo-item.dragging {
+            opacity: 0.5;
+        }
+        
+        .todo-item {
+            position: relative;
+        }
+        
+        /* Subtask count badge */
+        .subtask-count {
+            font-size: 8px;
+            padding: 1px 4px;
+            background: var(--surface-alt);
+            border-radius: 2px;
+            color: var(--text-dim);
+            margin-left: 4px;
+        }
+        
+        /* Calendar */
+        .event-item {
+            display: flex;
+            gap: 10px;
+            padding: 6px 8px;
+            background: var(--bg);
+            border-radius: 3px;
+            margin-bottom: 3px;
+            border-left: 2px solid var(--border);
+        }
+        
+        .event-item.is-current {
+            border-left-color: var(--accent);
+            background: var(--surface-alt);
+        }
+        
+        .event-time {
+            font-size: 10px;
+            color: var(--accent);
+            min-width: 50px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .event-info { flex: 1; }
+        
+        .event-title { font-size: 11px; }
+        
+        .event-details {
+            font-size: 9px;
+            color: var(--text-dim);
+            display: flex;
+            gap: 8px;
+        }
+        
+        .event-countdown {
+            font-size: 9px;
+            color: var(--medium);
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .event-task-status {
+            font-size: 10px;
+        }
+        
+        /* Email Sections */
+        .email-section {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border);
+        }
+        
+        .email-section-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+        
+        .email-item {
+            display: flex;
+            flex-direction: column;
+            padding: 5px 8px;
+            background: var(--bg);
+            border-radius: 3px;
+            margin-bottom: 3px;
+            border-left: 2px solid var(--email);
+        }
+        
+        .email-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .email-subject {
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        .email-meta {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            font-size: 9px;
+            color: var(--text-dim);
+        }
+        
+        .badge-new {
+            font-size: 7px;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            padding: 0 3px;
+        }
+        
+        .needs-response-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--medium);
+        }
+        
+        .email-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        /* Notifications */
+        .notif-item {
+            display: flex;
+            gap: 8px;
+            padding: 5px 8px;
+            background: var(--bg);
+            border-radius: 3px;
+            margin-bottom: 3px;
+            cursor: pointer;
+        }
+        
+        .notif-item:hover { background: var(--surface-alt); }
+        .notif-item.selected { outline: 1px solid var(--accent); }
+        
+        .notif-select {
+            width: 12px;
+            height: 12px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            cursor: pointer;
+            align-self: center;
+        }
+        
+        .notif-select.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+        
+        .notif-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .notif-icon.slack { background: #4a154b; }
+        .notif-icon.gmail { background: #ea4335; }
+        .notif-icon.calendar { background: #4285f4; }
+        
+        .notif-body { flex: 1; min-width: 0; }
+        
+        .notif-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+        
+        .notif-source {
+            font-size: 8px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        
+        .notif-badge {
+            font-size: 7px;
+            padding: 1px 4px;
+            border-radius: 2px;
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        
+        .notif-star {
+            background: none;
+            border: none;
+            font-size: 10px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .notif-star.starred { color: var(--star); }
+        
+        .notif-time {
+            font-size: 8px;
+            color: var(--text-dim);
+            margin-left: auto;
+        }
+        
+        .notif-title { font-size: 10px; }
+        
+        .notif-preview {
+            font-size: 9px;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .notif-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        .taskify-indicator {
+            font-size: 9px;
+            color: var(--accent);
+        }
+        
+        .notif-filters {
+            display: flex;
+            gap: 4px;
+            padding: 4px 8px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .notif-filter-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 8px;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        
+        .notif-filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Granola */
+        .meeting-item {
+            background: var(--bg);
+            border-radius: 3px;
+            margin-bottom: 3px;
+            overflow: hidden;
+        }
+        
+        .meeting-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .meeting-title { font-size: 10px; }
+        
+        .meeting-time {
+            font-size: 9px;
+            color: var(--text-dim);
+        }
+        
+        .action-list { padding: 4px 8px; }
+        
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 0;
+            font-size: 10px;
+            color: var(--text-dim);
+        }
+        
+        .action-arrow { color: var(--accent); }
+        
+        /* Timelog */
+        .timelog-day {
+            background: var(--bg);
+            border-radius: 4px;
+            margin-bottom: 4px;
+            overflow: hidden;
+        }
+        
+        .timelog-day-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 10px;
+            background: var(--surface-alt);
+            cursor: pointer;
+            font-size: 10px;
+        }
+        
+        .timelog-day-header:hover { background: var(--surface); }
+        
+        .timelog-day-total {
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .timelog-day-body {
+            padding: 6px 10px;
+        }
+        
+        .timelog-day.collapsed .timelog-day-body {
+            display: none;
+        }
+        
+        .timelog-entry {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr 0.7fr;
+            gap: 8px;
+            padding: 3px 0;
+            font-size: 10px;
+            border-bottom: 1px dotted var(--border);
+        }
+        
+        .timelog-entry:last-child { border-bottom: none; }
+        
+        .timelog-task { font-weight: 500; }
+        
+        .timelog-sessions {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            font-size: 9px;
+            color: var(--text-dim);
+        }
+        
+        .timelog-total {
+            text-align: right;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Enhanced System Stats */
+        .sys-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 12px;
+            padding: 8px 12px;
+            font-size: 10px;
+        }
+        
+        .sys-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .sys-label { color: var(--text-dim); }
+        .sys-value { font-variant-numeric: tabular-nums; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 8px 12px;
+        }
+        
+        .stat-card {
+            background: var(--bg);
+            border-radius: 4px;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 8px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        
+        /* Help Overlay */
+        .help-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        
+        .help-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .help-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .help-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .help-close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .help-section { margin-bottom: 12px; }
+        
+        .help-section-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        
+        .help-row {
+            display: flex;
+            gap: 12px;
+            padding: 3px 0;
+            font-size: 10px;
+        }
+        
+        .help-key {
+            min-width: 50px;
+            color: var(--text-dim);
+        }
+        
+        .help-key kbd {
+            padding: 1px 5px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 10px 0;
+            text-align: center;
+            font-size: 9px;
+            color: var(--text-dim);
+        }
+        
+        .footer kbd {
+            padding: 1px 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            margin: 0 2px;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        
+        /* Focus mode */
+        .focus-indicator {
+            display: none;
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 12px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 9px;
+            color: var(--accent);
+            text-transform: uppercase;
+            z-index: 100;
+        }
+        
+        body.todo-focus .focus-indicator { display: block; }
+    </style>
+</head>
+<body>
+    <div class="focus-indicator">Todo Focus (Esc to exit)</div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-mark"></div>
+                <span class="brand-text">Command Center</span>
+            </div>
+            <div class="header-right">
+                <div class="header-mode" id="focusMode">Normal</div>
+                <div class="header-controls">
+                    <button class="header-btn primary" id="addTaskBtn">+ Task</button>
+                    <button class="header-btn" id="generateBtn" title="Generate (g)">Gen</button>
+                    <button class="header-btn" id="focusBtn">Focus</button>
+                    <button class="header-btn" id="syncBtn">⟳</button>
+                    <button class="header-btn" id="helpBtn">?</button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Top Strip with Battery -->
+        <div class="top-strip">
+            <div class="system-stats">
+                <div class="sys-item">
+                    CPU <div class="sys-bar"><div class="sys-fill" style="width: 45%"></div></div> 45%
+                </div>
+                <div class="sys-item">
+                    MEM <div class="sys-bar"><div class="sys-fill warning" style="width: 72%"></div></div> 72%
+                </div>
+                <div class="sys-item">
+                    DISK <div class="sys-bar"><div class="sys-fill" style="width: 34%"></div></div> 34%
+                </div>
+                <div class="sys-item" id="batteryStat">
+                    BAT <div class="sys-bar"><div class="sys-fill" id="batteryFill" style="width: 80%"></div></div>
+                    <span id="batteryLabel">80%</span>
+                </div>
+            </div>
+            <div class="multi-clock" id="multiClock">
+                <div class="clock-item"><div class="clock-label">Local</div><div class="clock-time-small" data-tz="local">--:--:--</div></div>
+                <div class="clock-item"><div class="clock-label">NYC</div><div class="clock-time-small" data-tz="America/New_York">--:--:--</div></div>
+                <div class="clock-item"><div class="clock-label">MNL</div><div class="clock-time-small" data-tz="Asia/Manila">--:--:--</div></div>
+                <div class="clock-item"><div class="clock-label">UTC</div><div class="clock-time-small" data-tz="UTC">--:--:--</div></div>
+                <button class="clock-manage-btn" id="tzBtn">TZ</button>
+            </div>
+        </div>
+        
+        <!-- Pinned Timer -->
+        <div class="pinned-timer">
+            <div class="pinned-timer-left">
+                <span class="pinned-label">▶ Running</span>
+                <span class="pinned-task-title" id="pinnedTitle">Review PR #234 - Auth refactor</span>
+            </div>
+            <div class="pinned-timer-right">
+                <span class="pinned-time" id="pinnedTime">1:23:45</span>
+                <button class="pinned-timer-btn">⏸</button>
+                <button class="pinned-timer-btn">■</button>
+                <button class="pinned-timer-btn">✓</button>
+            </div>
+        </div>
+        
+        <!-- Todos Section -->
+        <div class="section" id="todos-section">
+            <div class="section-header" onclick="toggleSection('todos-section')">
+                <div class="section-title"><span class="section-icon"></span> Todos</div>
+                <div class="section-meta">
+                    <span class="section-count">5 active</span>
+                    <span class="section-toggle">▼</span>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="section-tabs">
+                    <div class="section-tab active" data-section-tab="todos-active">Active</div>
+                    <div class="section-tab" data-section-tab="todos-done">Done</div>
+                    <div class="section-tab" data-section-tab="todos-trash">Trash</div>
+                </div>
+                <div class="todo-toolbar">
+                    <div class="todo-input-row">
+                        <input type="text" class="todo-input" id="todoInput" placeholder="Quick add... (Enter)">
+                        <button class="todo-add-btn">Add</button>
+                    </div>
+                    <div class="todo-filters">
+                        <button class="todo-filter-btn active" data-filter="all">All</button>
+                        <button class="todo-filter-btn" data-filter="hide-done">Hide ✓</button>
+                    </div>
+                </div>
+                <div class="section-tab-panel" id="todos-active">
+                    <!-- ===== PARENT TASK WITH SUBTASKS ===== -->
+                    <div class="todo-item expanded has-subtasks" data-task-id="1" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status in-progress" title="Complete all subtasks first">◐</div>
+                            <span class="todo-title">Review PR #234 - Auth refactor</span>
+                            <span class="subtask-count" title="2 of 3 subtasks done">2/3</span>
+                            <!-- Progress bar showing subtask completion -->
+                            <div class="todo-progress" title="67% complete">
+                                <div class="todo-progress-bar">
+                                    <div class="todo-progress-fill" style="width: 67%;"></div>
+                                </div>
+                                <span class="todo-progress-text">67%</span>
+                            </div>
+                            <span class="todo-indicators"><span class="todo-indicator" title="Slack link">💬</span><span class="todo-indicator" title="Calendar">📅</span></span>
+                            <span class="todo-priority high">H</span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer">0:00</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details">
+                            <div class="todo-meta">
+                                <span class="label-tag active">[R] Reminder</span>
+                                <span class="label-tag">[M] Monitor</span>
+                                <span>Created: Jan 11</span>
+                            </div>
+                            <div class="todo-notes">Review critical auth changes; ensure session handling edge cases.</div>
+                            <div class="todo-actions">
+                                <button class="ghost-btn" title="Open Slack">Open Slack</button>
+                                <button class="ghost-btn" title="View Calendar">View Event</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ===== SUBTASK 1 (DONE) ===== -->
+                    <div class="todo-item" data-task-id="1a" data-parent="1" data-level="1" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status done">✓</div>
+                            <span class="todo-title" style="text-decoration: line-through; opacity: 0.6;">Check JWT token handling</span>
+                            <span class="todo-indicators"><span class="todo-indicator" title="Inherited from parent">💬</span></span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer">0:32:15</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details"></div>
+                    </div>
+                    
+                    <!-- ===== SUBTASK 2 (DONE) ===== -->
+                    <div class="todo-item" data-task-id="1b" data-parent="1" data-level="1" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status done">✓</div>
+                            <span class="todo-title" style="text-decoration: line-through; opacity: 0.6;">Review session expiry logic</span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer">0:18:42</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details"></div>
+                    </div>
+                    
+                    <!-- ===== SUBTASK 3 (IN PROGRESS - RUNNING TIMER) ===== -->
+                    <div class="todo-item" data-task-id="1c" data-parent="1" data-level="1" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status in-progress">◐</div>
+                            <span class="todo-title">Test edge cases for refresh tokens</span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl active" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer running">0:12:33</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details"></div>
+                    </div>
+                    
+                    <!-- ===== REGULAR TASK (NO SUBTASKS) ===== -->
+                    <div class="todo-item" data-task-id="2" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status">○</div>
+                            <span class="todo-title">Update API documentation</span>
+                            <span class="todo-priority medium">M</span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer">0:00</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details"></div>
+                    </div>
+                    
+                    <!-- ===== ANOTHER PARENT WITH ALL SUBTASKS DONE ===== -->
+                    <div class="todo-item has-subtasks all-done" data-task-id="3" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status done" title="All subtasks done - can complete">✓</div>
+                            <span class="todo-title" style="text-decoration: line-through; opacity: 0.6;">Fix notification service bug</span>
+                            <span class="subtask-count" title="All subtasks done">2/2</span>
+                            <div class="todo-progress" title="100% complete">
+                                <div class="todo-progress-bar">
+                                    <div class="todo-progress-fill" style="width: 100%;"></div>
+                                </div>
+                                <span class="todo-progress-text">100%</span>
+                            </div>
+                            <span class="todo-indicators"><span class="todo-indicator" title="From Granola">📝</span></span>
+                            <span class="todo-priority high">H</span>
+                            <div class="todo-controls">
+                                <button class="todo-ctrl" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer">1:15:30</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu">⋯</button>
+                        </div>
+                        <div class="todo-details"></div>
+                    </div>
+                    
+                    <!-- Collapsed subtasks for task 3 (not shown, just parent visible) -->
+                    <div class="todo-item" data-task-id="3a" data-parent="3" data-level="1" style="display:none;" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status done">✓</div>
+                            <span class="todo-title">Debug listener registration</span>
+                            <span class="todo-timer">0:45:12</span>
+                        </div>
+                    </div>
+                    <div class="todo-item" data-task-id="3b" data-parent="3" data-level="1" style="display:none;" draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status done">✓</div>
+                            <span class="todo-title">Add retry logic</span>
+                            <span class="todo-timer">0:30:18</span>
+                        </div>
+                    </div>
+                    
+                    <!-- ===== DRAG HINT ===== -->
+                    <div style="padding: 8px; font-size: 9px; color: var(--text-dim); border-top: 1px dashed var(--border); margin-top: 8px;">
+                        💡 <strong>Tip:</strong> Drag a task onto another to make it a subtask. Use <kbd>[</kbd> to outdent, <kbd>]</kbd> to indent.
+                    </div>
+                </div>
+                <div class="section-tab-panel" id="todos-done" style="display:none;"></div>
+                <div class="section-tab-panel" id="todos-trash" style="display:none;">
+                    <div style="padding:8px;font-size:10px;color:var(--text-dim);">Deleted items kept 30 days.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar Section -->
+        <div class="section" id="calendar-section">
+            <div class="section-header" onclick="toggleSection('calendar-section')">
+                <div class="section-title"><span class="section-icon"></span> Calendar</div>
+                <div class="section-meta">
+                    <span class="section-count">3 today</span>
+                    <span class="section-toggle">▼</span>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="section-tab-panel">
+                    <div class="event-item" data-start="2026-01-12T10:00:00" data-end="2026-01-12T10:30:00">
+                        <div class="event-time">10:00a</div>
+                        <div class="event-info">
+                            <div class="event-title">Team Standup</div>
+                            <div class="event-details">
+                                <span>Zoom • 30m</span>
+                                <span class="event-countdown">[10:00a 2h15m]</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item is-current" data-start="2026-01-12T14:00:00" data-end="2026-01-12T14:45:00" data-todo-id="1">
+                        <div class="event-time">2:00p</div>
+                        <div class="event-info">
+                            <div class="event-title">1:1 with Manager</div>
+                            <div class="event-details">
+                                <span>Room 204 • 45m</span>
+                                <span class="event-countdown">[Now · 25m left]</span>
+                                <span class="event-task-status" title="Linked task">⏺</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-item" data-start="2026-01-12T16:30:00" data-end="2026-01-12T17:30:00">
+                        <div class="event-time">4:30p</div>
+                        <div class="event-info">
+                            <div class="event-title">Sprint Planning</div>
+                            <div class="event-details">
+                                <span>Main Conf • 1h</span>
+                                <span class="event-countdown">[4:30p 2h30m]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notifications + Email Section -->
+        <div class="section" id="notifications-section">
+            <div class="section-header" onclick="toggleSection('notifications-section')">
+                <div class="section-title"><span class="section-icon"></span> Notifications</div>
+                <div class="section-meta">
+                    <span class="section-count">8 new</span>
+                    <span class="section-toggle">▼</span>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="section-tabs">
+                    <div class="section-tab active" data-section-tab="notif-all">All</div>
+                    <div class="section-tab" data-section-tab="notif-email">Email</div>
+                    <div class="section-tab" data-section-tab="notif-starred">Starred</div>
+                </div>
+                <div class="notif-filters">
+                    <button class="notif-filter-btn active" data-filter="all">All</button>
+                    <button class="notif-filter-btn" data-filter="slack">Slack</button>
+                    <button class="notif-filter-btn" data-filter="gmail">Email</button>
+                    <button class="notif-filter-btn" data-filter="calendar">Calendar</button>
+                    <button class="ghost-btn" id="notifViewToggle" style="margin-left:auto;">Unified</button>
+                </div>
+                <div class="section-tab-panel" id="notif-all">
+                    <div class="notif-item" data-source="slack" data-id="n1">
+                        <div class="notif-select"></div>
+                        <div class="notif-icon slack">S</div>
+                        <div class="notif-body">
+                            <div class="notif-header">
+                                <span class="notif-source">Slack</span>
+                                <span class="notif-badge">NEW</span>
+                                <button class="notif-star">☆</button>
+                                <span class="notif-time">2m ago</span>
+                            </div>
+                            <div class="notif-title">#engineering - @you mentioned</div>
+                            <div class="notif-preview">Can you review the PR when you get a chance?</div>
+                            <div class="notif-actions">
+                                <button class="ghost-btn taskify-btn">Taskify</button>
+                                <span class="taskify-indicator" hidden>✓ Taskified</span>
+                                <button class="ghost-btn" data-deep-link="slack://channel/123">Open Slack</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notif-item" data-source="gmail" data-id="n2">
+                        <div class="notif-select"></div>
+                        <div class="notif-icon gmail">@</div>
+                        <div class="notif-body">
+                            <div class="notif-header">
+                                <span class="notif-source">Gmail</span>
+                                <span class="notif-badge">NEW</span>
+                                <button class="notif-star starred">★</button>
+                                <span class="notif-time">15m ago</span>
+                            </div>
+                            <div class="notif-title">Weekly Report - Q1 Metrics</div>
+                            <div class="notif-preview">Please find attached the weekly metrics report...</div>
+                            <div class="notif-actions">
+                                <button class="ghost-btn taskify-btn">Taskify</button>
+                                <button class="ghost-btn">Open Mail</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notif-item" data-source="calendar" data-id="n3">
+                        <div class="notif-select"></div>
+                        <div class="notif-icon calendar">C</div>
+                        <div class="notif-body">
+                            <div class="notif-header">
+                                <span class="notif-source">Calendar</span>
+                                <button class="notif-star">☆</button>
+                                <span class="notif-time">30m ago</span>
+                            </div>
+                            <div class="notif-title">1:1 with Manager in 30 minutes</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email: Needing Response -->
+                    <div class="email-section">
+                        <div class="email-section-header">
+                            <span>Emails – Needing Response</span>
+                            <span>2</span>
+                        </div>
+                        <div class="email-item" data-thread-id="e1" data-needs-response="true">
+                            <div class="email-top">
+                                <div>
+                                    <span class="email-subject">Q4 Planning Discussion</span>
+                                    <span class="badge-new">NEW</span>
+                                </div>
+                                <div class="email-meta">
+                                    <span class="needs-response-dot" title="Needs response"></span>
+                                    <span>(3)</span>
+                                    <span>from: Alex</span>
+                                </div>
+                            </div>
+                            <div class="email-actions">
+                                <button class="ghost-btn">Open Mail</button>
+                                <button class="ghost-btn email-resolve-btn">Mark Resolved (g)</button>
+                                <button class="ghost-btn taskify-btn">Taskify</button>
+                            </div>
+                        </div>
+                        <div class="email-item" data-thread-id="e2" data-needs-response="true">
+                            <div class="email-top">
+                                <span class="email-subject">API Design Review</span>
+                                <div class="email-meta">
+                                    <span class="needs-response-dot"></span>
+                                    <span>(5)</span>
+                                    <span>from: Sarah</span>
+                                </div>
+                            </div>
+                            <div class="email-actions">
+                                <button class="ghost-btn">Open Mail</button>
+                                <button class="ghost-btn email-resolve-btn">Mark Resolved</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email: Calendar Updates -->
+                    <div class="email-section">
+                        <div class="email-section-header">
+                            <span>Calendar Updates</span>
+                            <span>1</span>
+                        </div>
+                        <div class="email-item" data-thread-id="e3">
+                            <div class="email-top">
+                                <span class="email-subject">Accepted: Team Standup</span>
+                                <div class="email-meta">
+                                    <span>from: Calendar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-tab-panel" id="notif-email" style="display:none;"></div>
+                <div class="section-tab-panel" id="notif-starred" style="display:none;"></div>
+            </div>
+        </div>
+        
+        <!-- Granola Section -->
+        <div class="section" id="granola-section">
+            <div class="section-header" onclick="toggleSection('granola-section')">
+                <div class="section-title"><span class="section-icon"></span> Granola</div>
+                <div class="section-meta">
+                    <span class="section-count">2 meetings</span>
+                    <span class="section-toggle">▼</span>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="section-tab-panel">
+                    <div class="meeting-item">
+                        <div class="meeting-header">
+                            <span class="meeting-title">Product Sync</span>
+                            <span class="meeting-time">Today 9:30a</span>
+                        </div>
+                        <div class="action-list">
+                            <div class="action-item"><span class="action-arrow">→</span> Follow up on user research</div>
+                            <div class="action-item"><span class="action-arrow">→</span> Schedule design review Thu</div>
+                        </div>
+                    </div>
+                    <div class="meeting-item">
+                        <div class="meeting-header">
+                            <span class="meeting-title">Engineering Weekly</span>
+                            <span class="meeting-time">Yesterday 3:00p</span>
+                        </div>
+                        <div class="action-list">
+                            <div class="action-item"><span class="action-arrow">→</span> Review migration plan</div>
+                            <div class="action-item"><span class="action-arrow">→</span> Update deployment docs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timelog Section -->
+        <div class="section" id="timelog-section">
+            <div class="section-header" onclick="toggleSection('timelog-section')">
+                <div class="section-title"><span class="section-icon"></span> Time Log</div>
+                <div class="section-meta">
+                    <span class="section-count">4:15 today</span>
+                    <button class="ghost-btn" id="timelogExport" onclick="event.stopPropagation()">Export</button>
+                    <span class="section-toggle">▼</span>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="section-tab-panel">
+                    <div class="timelog-day" data-date="2026-01-12">
+                        <div class="timelog-day-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                            <span>Mon Jan 12</span>
+                            <span class="timelog-day-total">4h 15m</span>
+                        </div>
+                        <div class="timelog-day-body">
+                            <div class="timelog-entry">
+                                <div class="timelog-task">PR #234 Review</div>
+                                <div class="timelog-sessions">
+                                    <span data-minutes="135">9:30–11:45 (2h15m)</span>
+                                </div>
+                                <div class="timelog-total">2h 15m</div>
+                            </div>
+                            <div class="timelog-entry">
+                                <div class="timelog-task">Team Standup</div>
+                                <div class="timelog-sessions">
+                                    <span data-minutes="45">11:45–12:30 (45m)</span>
+                                </div>
+                                <div class="timelog-total">45m</div>
+                            </div>
+                            <div class="timelog-entry">
+                                <div class="timelog-task">Bug fix</div>
+                                <div class="timelog-sessions">
+                                    <span data-minutes="75">14:00–15:15 (1h15m)</span>
+                                </div>
+                                <div class="timelog-total">1h 15m</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timelog-day collapsed" data-date="2026-01-11">
+                        <div class="timelog-day-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                            <span>Sun Jan 11</span>
+                            <span class="timelog-day-total">6h 30m</span>
+                        </div>
+                        <div class="timelog-day-body">
+                            <div class="timelog-entry">
+                                <div class="timelog-task">API Docs</div>
+                                <div class="timelog-sessions"><span>9:00–12:00</span></div>
+                                <div class="timelog-total">3h</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- System Stats Section -->
+        <div class="section" id="system-section">
+            <div class="section-header" onclick="toggleSection('system-section')">
+                <div class="section-title"><span class="section-icon"></span> System</div>
+                <div class="section-meta"><span class="section-toggle">▼</span></div>
+            </div>
+            <div class="section-content">
+                <div class="sys-details-grid">
+                    <div class="sys-row"><span class="sys-label">Bluetooth</span><span class="sys-value">AirPods Pro (80%)</span></div>
+                    <div class="sys-row"><span class="sys-label">Wi-Fi</span><span class="sys-value">Home-5G (••••)</span></div>
+                    <div class="sys-row"><span class="sys-label">VPN</span><span class="sys-value">WireGuard – On</span></div>
+                    <div class="sys-row"><span class="sys-label">IP</span><span class="sys-value">192.168.1.42</span></div>
+                    <div class="sys-row"><span class="sys-label">Latency</span><span class="sys-value">23 ms</span></div>
+                    <div class="sys-row"><span class="sys-label">Brightness</span><span class="sys-value">65%</span></div>
+                    <div class="sys-row"><span class="sys-label">Disk</span><span class="sys-value">512GB · 140GB free</span></div>
+                    <div class="sys-row"><span class="sys-label">Uptime</span><span class="sys-value">2d 4h 12m</span></div>
+                    <div class="sys-row"><span class="sys-label">Windows</span><span class="sys-value">18</span></div>
+                    <div class="sys-row"><span class="sys-label">Frontmost</span><span class="sys-value">Chrome</span></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Tasks</div></div>
+                    <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">Active</div></div>
+                    <div class="stat-card"><div class="stat-value">8:45</div><div class="stat-label">Hours</div></div>
+                    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Meetings</div></div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <kbd>?</kbd> help <kbd>t</kbd> focus <kbd>a</kbd> add <kbd>g</kbd> generate
+            <kbd>p</kbd> timer <kbd>s</kbd> status <kbd>h</kbd> hide done <kbd>v</kbd> view
+        </footer>
+    </div>
+    
+    <!-- Help Overlay -->
+    <div class="help-overlay" id="helpOverlay" style="display:none;">
+        <div class="help-content">
+            <div class="help-header">
+                <span class="help-title">Keyboard Shortcuts</span>
+                <button class="help-close" id="helpClose">×</button>
+            </div>
+            <div class="help-section">
+                <div class="help-section-title">Global</div>
+                <div class="help-row"><span class="help-key"><kbd>?</kbd></span> Help</div>
+                <div class="help-row"><span class="help-key"><kbd>t</kbd></span> Todo focus mode</div>
+                <div class="help-row"><span class="help-key"><kbd>Tab</kbd></span> Cycle sections</div>
+                <div class="help-row"><span class="help-key"><kbd>c</kbd></span> Collapse/expand</div>
+                <div class="help-row"><span class="help-key"><kbd>R</kbd></span> Refresh</div>
+            </div>
+            <div class="help-section">
+                <div class="help-section-title">Todos</div>
+                <div class="help-row"><span class="help-key"><kbd>a</kbd></span> Add task</div>
+                <div class="help-row"><span class="help-key"><kbd>g</kbd></span> Generate action item</div>
+                <div class="help-row"><span class="help-key"><kbd>j/k</kbd></span> Navigate</div>
+                <div class="help-row"><span class="help-key"><kbd>p</kbd></span> Play/pause timer</div>
+                <div class="help-row"><span class="help-key"><kbd>s</kbd></span> Cycle status</div>
+                <div class="help-row"><span class="help-key"><kbd>h</kbd></span> Hide done</div>
+                <div class="help-row"><span class="help-key"><kbd>d</kbd></span> Delete</div>
+            </div>
+            <div class="help-section">
+                <div class="help-section-title">Notifications</div>
+                <div class="help-row"><span class="help-key"><kbd>8</kbd></span> Toggle star</div>
+                <div class="help-row"><span class="help-key"><kbd>g</kbd></span> Dismiss needs-response</div>
+                <div class="help-row"><span class="help-key"><kbd>v</kbd></span> Toggle unified/sectioned</div>
+                <div class="help-row"><span class="help-key"><kbd>Space</kbd></span> Multi-select</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===== STATE =====
+        let draggedTaskId = null; // Track dragged task for drag-and-drop
+        
+        const state = {
+            todos: [
+                // Parent task with subtasks
+                { id: 1, title: 'Review PR #234 - Auth refactor', status: 'in-progress', priority: 'high', timer: { running: false, elapsed: 0 }, labels: ['reminder'], source: 'slack', parent_id: null },
+                // Subtasks of task 1
+                { id: '1a', title: 'Check JWT token handling', status: 'done', priority: null, timer: { running: false, elapsed: 1935000 }, labels: [], source: 'slack', parent_id: 1 },
+                { id: '1b', title: 'Review session expiry logic', status: 'done', priority: null, timer: { running: false, elapsed: 1122000 }, labels: [], source: 'slack', parent_id: 1 },
+                { id: '1c', title: 'Test edge cases for refresh tokens', status: 'in-progress', priority: null, timer: { running: true, elapsed: 753000, startTime: Date.now() - 753000 }, labels: [], source: 'slack', parent_id: 1 },
+                // Regular task
+                { id: 2, title: 'Update API documentation', status: 'not-started', priority: 'medium', timer: { running: false, elapsed: 0 }, labels: [], source: 'manual', parent_id: null },
+                // Another parent with all subtasks done
+                { id: 3, title: 'Fix notification service bug', status: 'done', priority: 'high', timer: { running: false, elapsed: 4530000 }, labels: [], source: 'granola', parent_id: null },
+                { id: '3a', title: 'Debug listener registration', status: 'done', priority: null, timer: { running: false, elapsed: 2712000 }, labels: [], source: 'granola', parent_id: 3 },
+                { id: '3b', title: 'Add retry logic', status: 'done', priority: null, timer: { running: false, elapsed: 1818000 }, labels: [], source: 'granola', parent_id: 3 },
+                // More regular tasks
+                { id: 4, title: 'Respond to team feedback', status: 'not-started', priority: 'low', timer: { running: false, elapsed: 0 }, labels: [], source: 'email', parent_id: null },
+            ],
+            selectedTodo: 0,
+            nextId: 10,
+            timezones: [
+                { label: 'Local', tz: 'local' },
+                { label: 'NYC', tz: 'America/New_York' },
+                { label: 'MNL', tz: 'Asia/Manila' },
+                { label: 'UTC', tz: 'UTC' }
+            ]
+        };
+        
+        const STATUS_CYCLE = ['not-started', 'in-progress', 'done', 'blocked'];
+        const STATUS_ICONS = { 'not-started': '○', 'in-progress': '◐', 'done': '✓', 'blocked': '✗' };
+        const PRIORITY_CYCLE = [null, 'high', 'medium', 'low'];
+        
+        // ===== TIMER LOGIC =====
+        function formatDuration(ms) {
+            if (!ms || ms < 0) return '0:00';
+            const secs = Math.floor(ms / 1000);
+            const h = Math.floor(secs / 3600);
+            const m = Math.floor((secs % 3600) / 60);
+            const s = secs % 60;
+            return h > 0 ? `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}` : `${m}:${s.toString().padStart(2,'0')}`;
+        }
+        
+        function getElapsed(todo) {
+            let elapsed = todo.timer.elapsed || 0;
+            if (todo.timer.running && todo.timer.startTime) {
+                elapsed += Date.now() - todo.timer.startTime;
+            }
+            return elapsed;
+        }
+        
+        function startTimer(todo) {
+            if (!todo.timer.running) {
+                todo.timer.running = true;
+                todo.timer.startTime = Date.now();
+                if (todo.status === 'not-started') todo.status = 'in-progress';
+            }
+        }
+        
+        function pauseTimer(todo) {
+            if (todo.timer.running) {
+                todo.timer.elapsed += Date.now() - todo.timer.startTime;
+                todo.timer.running = false;
+                todo.timer.startTime = null;
+            }
+        }
+        
+        function stopTimer(todo) {
+            pauseTimer(todo);
+            todo.status = 'done';
+        }
+        
+        // ===== SUBTASK HELPERS =====
+        function getChildren(todos, parentId) {
+            return todos.filter(t => t.parent_id === parentId);
+        }
+        
+        function getSubtaskStats(todos, parentId) {
+            const children = getChildren(todos, parentId);
+            const total = children.length;
+            const done = children.filter(t => t.status === 'done').length;
+            const progress = total > 0 ? Math.round((done / total) * 100) : 0;
+            return { total, done, progress };
+        }
+        
+        function hasIncompleteSubtasks(todos, parentId) {
+            return getChildren(todos, parentId).some(t => t.status !== 'done');
+        }
+        
+        // Check if targetId is a descendant of parentId (prevents circular nesting)
+        function isDescendant(todos, targetId, parentId) {
+            let current = todos.find(t => t.id === targetId);
+            while (current && current.parent_id !== null) {
+                if (current.parent_id === parentId) return true;
+                current = todos.find(t => t.id === current.parent_id);
+            }
+            return false;
+        }
+        
+        // Move a task to become a subtask of another, or make it top-level (newParentId = null)
+        function moveTask(taskId, newParentId) {
+            const task = state.todos.find(t => t.id === taskId);
+            if (!task) return false;
+            
+            // Can't make a task its own parent
+            if (taskId === newParentId) return false;
+            
+            // Can't make a task a child of its own descendant (circular)
+            if (newParentId !== null && isDescendant(state.todos, newParentId, taskId)) return false;
+            
+            // Can't nest more than 1 level (subtasks can't have subtasks)
+            if (newParentId !== null) {
+                const newParent = state.todos.find(t => t.id === newParentId);
+                if (newParent && newParent.parent_id !== null) return false; // parent is already a subtask
+            }
+            
+            // If dragged task has children, don't allow it to become a subtask
+            const hasChildren = state.todos.some(t => t.parent_id === taskId);
+            if (hasChildren && newParentId !== null) return false;
+            
+            task.parent_id = newParentId;
+            return true;
+        }
+        
+        // ===== RENDER TODOS =====
+        function renderTodos() {
+            const container = document.getElementById('todos-active');
+            const hideBtn = document.querySelector('.todo-filter-btn[data-filter="hide-done"]');
+            const hideDone = hideBtn?.classList.contains('active');
+            
+            // Get top-level tasks only (no parent_id)
+            const topLevel = state.todos.filter(t => !t.parent_id);
+            const activeTodos = topLevel.filter(t => t.status !== 'done');
+            const doneTodos = topLevel.filter(t => t.status === 'done');
+            
+            container.innerHTML = '';
+            
+            // Render function for a single todo (recursive for subtasks)
+            function renderTodo(todo, level = 0) {
+                if (hideDone && todo.status === 'done' && level === 0) return '';
+                
+                const realIdx = state.todos.indexOf(todo);
+                const isSelected = realIdx === state.selectedTodo;
+                const statusClass = todo.status === 'in-progress' ? 'in-progress' : todo.status === 'done' ? 'done' : todo.status === 'blocked' ? 'blocked' : '';
+                const priorityClass = todo.priority || '';
+                const timerClass = todo.timer.running ? 'running' : '';
+                const sourceIcon = { slack: '💬', calendar: '📅', granola: '📝', email: '✉️' }[todo.source] || '';
+                const titleStyle = todo.status === 'done' ? 'text-decoration: line-through; opacity: 0.6;' : '';
+                
+                // Check for subtasks
+                const subtasks = getChildren(state.todos, todo.id);
+                const hasSubtasks = subtasks.length > 0;
+                const stats = hasSubtasks ? getSubtaskStats(state.todos, todo.id) : null;
+                const allDone = hasSubtasks && !hasIncompleteSubtasks(state.todos, todo.id);
+                
+                // Progress bar HTML for parents
+                const progressHTML = hasSubtasks ? `
+                    <span class="subtask-count" title="${stats.done} of ${stats.total} subtasks done">${stats.done}/${stats.total}</span>
+                    <div class="todo-progress" title="${stats.progress}% complete">
+                        <div class="todo-progress-bar">
+                            <div class="todo-progress-fill" style="width: ${stats.progress}%;"></div>
+                        </div>
+                        <span class="todo-progress-text">${stats.progress}%</span>
+                    </div>
+                ` : '';
+                
+                // Level attributes for indentation
+                const levelAttr = level > 0 ? `data-level="${level}" data-parent="${todo.parent_id}"` : '';
+                const hasSubtasksClass = hasSubtasks ? 'has-subtasks' : '';
+                const allDoneClass = allDone ? 'all-done' : '';
+                
+                let html = `
+                    <div class="todo-item ${isSelected ? 'selected' : ''} ${hasSubtasksClass} ${allDoneClass}" data-idx="${realIdx}" data-id="${todo.id}" ${levelAttr} draggable="true">
+                        <div class="todo-main-row">
+                            <button class="todo-toggle">▾</button>
+                            <div class="todo-status ${statusClass}" data-action="cycle-status" title="${hasSubtasks && !allDone ? 'Complete all subtasks first' : ''}">${STATUS_ICONS[todo.status]}</div>
+                            <span class="todo-title" style="${titleStyle}">${todo.title}</span>
+                            ${progressHTML}
+                            ${sourceIcon ? `<span class="todo-indicators"><span class="todo-indicator">${sourceIcon}</span></span>` : ''}
+                            ${todo.priority ? `<span class="todo-priority ${priorityClass}" data-action="cycle-priority">${todo.priority[0].toUpperCase()}</span>` : (level === 0 ? '<span class="todo-priority" data-action="cycle-priority" style="opacity:0.3">-</span>' : '')}
+                            <div class="todo-controls">
+                                <button class="todo-ctrl ${todo.timer.running ? 'active' : ''}" data-action="play">▶</button>
+                                <button class="todo-ctrl" data-action="pause">⏸</button>
+                                <button class="todo-ctrl" data-action="stop">■</button>
+                            </div>
+                            <span class="todo-timer ${timerClass}">${formatDuration(getElapsed(todo))}</span>
+                            <button class="todo-add-subtask" title="Add subtask">+ Sub</button>
+                            <div class="todo-reorder">
+                                <button class="todo-reorder-btn" data-dir="up">↑</button>
+                                <button class="todo-reorder-btn" data-dir="down">↓</button>
+                            </div>
+                            <button class="todo-menu" data-action="delete">×</button>
+                        </div>
+                        <div class="todo-details">
+                            <div class="todo-meta">
+                                <span class="label-tag ${todo.labels.includes('reminder') ? 'active' : ''}" data-label="reminder">[R]</span>
+                                <span class="label-tag ${todo.labels.includes('monitor') ? 'active' : ''}" data-label="monitor">[M]</span>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                // Render subtasks
+                if (hasSubtasks) {
+                    subtasks.forEach(sub => {
+                        html += renderTodo(sub, level + 1);
+                    });
+                }
+                
+                return html;
+            }
+            
+            // Render all top-level tasks with their subtasks
+            [...activeTodos, ...doneTodos].forEach(todo => {
+                container.innerHTML += renderTodo(todo, 0);
+            });
+            
+            // Add drag hint
+            container.innerHTML += `
+                <div style="padding: 8px; font-size: 9px; color: var(--text-dim); border-top: 1px dashed var(--border); margin-top: 8px;">
+                    💡 <strong>Tip:</strong> Drag a task onto another to make it a subtask. Use <kbd>[</kbd> to outdent, <kbd>]</kbd> to indent.
+                </div>
+            `;
+            
+            // Update counts
+            document.querySelector('#todos-section .section-count').textContent = `${activeTodos.length} active`;
+            
+            // Re-attach events
+            attachTodoEvents();
+            updatePinnedTimer();
+        }
+        
+        function attachTodoEvents() {
+            document.querySelectorAll('.todo-item').forEach(item => {
+                const idx = parseInt(item.dataset.idx);
+                const todo = state.todos[idx];
+                
+                item.querySelector('.todo-main-row').addEventListener('click', e => {
+                    if (e.target.closest('.todo-ctrl, .todo-status, .todo-priority, .todo-menu, .todo-reorder-btn, .label-tag')) return;
+                    item.classList.toggle('expanded');
+                });
+                
+                item.querySelector('[data-action="cycle-status"]')?.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const curr = STATUS_CYCLE.indexOf(todo.status);
+                    todo.status = STATUS_CYCLE[(curr + 1) % STATUS_CYCLE.length];
+                    renderTodos();
+                });
+                
+                item.querySelector('[data-action="cycle-priority"]')?.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const curr = PRIORITY_CYCLE.indexOf(todo.priority);
+                    todo.priority = PRIORITY_CYCLE[(curr + 1) % PRIORITY_CYCLE.length];
+                    renderTodos();
+                });
+                
+                item.querySelector('[data-action="play"]')?.addEventListener('click', e => { e.stopPropagation(); startTimer(todo); renderTodos(); });
+                item.querySelector('[data-action="pause"]')?.addEventListener('click', e => { e.stopPropagation(); pauseTimer(todo); renderTodos(); });
+                item.querySelector('[data-action="stop"]')?.addEventListener('click', e => { e.stopPropagation(); stopTimer(todo); renderTodos(); });
+                
+                item.querySelector('[data-action="delete"]')?.addEventListener('click', e => {
+                    e.stopPropagation();
+                    state.todos.splice(idx, 1);
+                    state.selectedTodo = Math.min(state.selectedTodo, state.todos.length - 1);
+                    renderTodos();
+                });
+                
+                item.querySelectorAll('[data-label]').forEach(lbl => {
+                    lbl.addEventListener('click', e => {
+                        e.stopPropagation();
+                        const label = lbl.dataset.label;
+                        const i = todo.labels.indexOf(label);
+                        if (i >= 0) todo.labels.splice(i, 1);
+                        else todo.labels.push(label);
+                        renderTodos();
+                    });
+                });
+                
+                item.querySelectorAll('.todo-reorder-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.stopPropagation();
+                        const dir = btn.dataset.dir;
+                        if (dir === 'up' && idx > 0) {
+                            [state.todos[idx], state.todos[idx-1]] = [state.todos[idx-1], state.todos[idx]];
+                            state.selectedTodo = idx - 1;
+                        } else if (dir === 'down' && idx < state.todos.length - 1) {
+                            [state.todos[idx], state.todos[idx+1]] = [state.todos[idx+1], state.todos[idx]];
+                            state.selectedTodo = idx + 1;
+                        }
+                        renderTodos();
+                    });
+                });
+                
+                // ===== DRAG AND DROP =====
+                item.addEventListener('dragstart', e => {
+                    draggedTaskId = todo.id;
+                    item.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', todo.id);
+                });
+                
+                item.addEventListener('dragend', e => {
+                    item.classList.remove('dragging');
+                    draggedTaskId = null;
+                    // Clear all drag-over states
+                    document.querySelectorAll('.todo-item.drag-over, .todo-item.drag-over-above').forEach(el => {
+                        el.classList.remove('drag-over', 'drag-over-above');
+                    });
+                });
+                
+                item.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    if (draggedTaskId === null || draggedTaskId === todo.id) return;
+                    
+                    const rect = item.getBoundingClientRect();
+                    const y = e.clientY - rect.top;
+                    const threshold = rect.height * 0.3; // top 30% = drop above, rest = make subtask
+                    
+                    // Clear previous states
+                    item.classList.remove('drag-over', 'drag-over-above');
+                    
+                    if (y < threshold && todo.parent_id === null) {
+                        // Dropping above to make sibling (unparent if subtask)
+                        item.classList.add('drag-over-above');
+                    } else {
+                        // Dropping on task to make it a subtask
+                        item.classList.add('drag-over');
+                    }
+                    
+                    e.dataTransfer.dropEffect = 'move';
+                });
+                
+                item.addEventListener('dragleave', e => {
+                    item.classList.remove('drag-over', 'drag-over-above');
+                });
+                
+                item.addEventListener('drop', e => {
+                    e.preventDefault();
+                    item.classList.remove('drag-over', 'drag-over-above');
+                    
+                    if (draggedTaskId === null || draggedTaskId === todo.id) return;
+                    
+                    const rect = item.getBoundingClientRect();
+                    const y = e.clientY - rect.top;
+                    const threshold = rect.height * 0.3;
+                    
+                    if (y < threshold && todo.parent_id === null) {
+                        // Make the dragged task a sibling (top-level, before this task)
+                        const success = moveTask(draggedTaskId, null);
+                        if (success) {
+                            // Reorder: move dragged task before drop target
+                            const draggedIdx = state.todos.findIndex(t => t.id === draggedTaskId);
+                            const targetIdx = state.todos.findIndex(t => t.id === todo.id);
+                            if (draggedIdx !== -1 && targetIdx !== -1 && draggedIdx !== targetIdx) {
+                                const [moved] = state.todos.splice(draggedIdx, 1);
+                                const newTargetIdx = state.todos.findIndex(t => t.id === todo.id);
+                                state.todos.splice(newTargetIdx, 0, moved);
+                            }
+                        }
+                    } else {
+                        // Make dragged task a subtask of this task
+                        moveTask(draggedTaskId, todo.id);
+                    }
+                    
+                    draggedTaskId = null;
+                    renderTodos();
+                });
+            });
+        }
+        
+        function updatePinnedTimer() {
+            const running = state.todos.find(t => t.timer.running);
+            const pinned = document.querySelector('.pinned-timer');
+            if (running) {
+                pinned.style.display = 'flex';
+                document.getElementById('pinnedTitle').textContent = running.title;
+                document.getElementById('pinnedTime').textContent = formatDuration(getElapsed(running));
+            } else {
+                pinned.style.display = 'none';
+            }
+        }
+        
+        // ===== QUICK ADD =====
+        document.getElementById('todoInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && e.target.value.trim()) {
+                state.todos.unshift({
+                    id: state.nextId++,
+                    title: e.target.value.trim(),
+                    status: 'not-started',
+                    priority: null,
+                    timer: { running: false, elapsed: 0 },
+                    labels: [],
+                    source: 'manual'
+                });
+                e.target.value = '';
+                state.selectedTodo = 0;
+                renderTodos();
+            }
+        });
+        
+        document.querySelector('.todo-add-btn').addEventListener('click', () => {
+            const input = document.getElementById('todoInput');
+            if (input.value.trim()) {
+                const e = new KeyboardEvent('keydown', { key: 'Enter' });
+                input.dispatchEvent(e);
+            }
+        });
+        
+        // ===== CLOCKS =====
+        function updateClocks() {
+            const now = new Date();
+            document.querySelectorAll('.clock-time-small').forEach(el => {
+                const tz = el.dataset.tz;
+                try {
+                    const opts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+                    if (tz !== 'local') opts.timeZone = tz;
+                    el.textContent = now.toLocaleTimeString('en-US', opts);
+                } catch { el.textContent = '--:--:--'; }
+            });
+        }
+        
+        // ===== CALENDAR COUNTDOWN =====
+        function updateCalendarCountdowns() {
+            const now = new Date();
+            document.querySelectorAll('.event-item').forEach(ev => {
+                const startStr = ev.dataset.start;
+                const endStr = ev.dataset.end;
+                if (!startStr) return;
+                
+                const start = new Date(startStr);
+                const end = endStr ? new Date(endStr) : null;
+                const countdown = ev.querySelector('.event-countdown');
+                if (!countdown) return;
+                
+                const diffMs = start - now;
+                const diffMin = Math.floor(diffMs / 60000);
+                
+                // Check if current
+                if (end && now >= start && now <= end) {
+                    ev.classList.add('is-current');
+                    const leftMin = Math.floor((end - now) / 60000);
+                    countdown.textContent = `[Now · ${leftMin}m left]`;
+                    countdown.style.color = 'var(--accent)';
+                } else if (diffMs > 0) {
+                    ev.classList.remove('is-current');
+                    const timeStr = start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+                    if (diffMin < 60) {
+                        countdown.textContent = `[${timeStr} ${diffMin}m]`;
+                    } else {
+                        const h = Math.floor(diffMin / 60);
+                        const m = diffMin % 60;
+                        countdown.textContent = `[${timeStr} ${h}h${m > 0 ? m + 'm' : ''}]`;
+                    }
+                    countdown.style.color = '';
+                } else {
+                    countdown.textContent = '[Past]';
+                    countdown.style.color = 'var(--text-dim)';
+                }
+            });
+        }
+        
+        // ===== TIMEZONE POPOVER =====
+        function createTzPopover() {
+            const popover = document.createElement('div');
+            popover.id = 'tzPopover';
+            popover.style.cssText = `
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+                padding: 16px; z-index: 300; display: none; min-width: 280px;
+            `;
+            popover.innerHTML = `
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+                    <span style="font-size:11px;text-transform:uppercase;letter-spacing:1px;">Manage Timezones</span>
+                    <button id="closeTzPopover" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;">×</button>
+                </div>
+                <div id="tzList" style="margin-bottom:12px;"></div>
+                <div style="display:flex;gap:6px;">
+                    <select id="tzSelect" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:4px;font-size:10px;color:var(--text);">
+                        <option value="America/Los_Angeles">Los Angeles (PT)</option>
+                        <option value="America/New_York">New York (ET)</option>
+                        <option value="America/Chicago">Chicago (CT)</option>
+                        <option value="America/Denver">Denver (MT)</option>
+                        <option value="Europe/London">London (GMT)</option>
+                        <option value="Europe/Paris">Paris (CET)</option>
+                        <option value="Europe/Berlin">Berlin (CET)</option>
+                        <option value="Asia/Tokyo">Tokyo (JST)</option>
+                        <option value="Asia/Manila">Manila (PHT)</option>
+                        <option value="Asia/Singapore">Singapore (SGT)</option>
+                        <option value="Asia/Shanghai">Shanghai (CST)</option>
+                        <option value="Australia/Sydney">Sydney (AEST)</option>
+                        <option value="UTC">UTC</option>
+                    </select>
+                    <button id="addTz" style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:3px;padding:4px 8px;font-size:9px;color:var(--accent);cursor:pointer;">Add</button>
+                </div>
+            `;
+            document.body.appendChild(popover);
+            
+            document.getElementById('closeTzPopover').onclick = () => popover.style.display = 'none';
+            document.getElementById('addTz').onclick = () => {
+                const tz = document.getElementById('tzSelect').value;
+                const label = tz.split('/').pop().replace(/_/g, ' ');
+                if (!state.timezones.find(t => t.tz === tz)) {
+                    state.timezones.push({ label, tz });
+                    renderTimezones();
+                    renderTzList();
+                }
+            };
+        }
+        
+        function renderTzList() {
+            const list = document.getElementById('tzList');
+            list.innerHTML = state.timezones.map((t, i) => `
+                <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:10px;">
+                    <span>${t.label}</span>
+                    ${t.tz !== 'local' ? `<button onclick="removeTz(${i})" style="background:none;border:none;color:var(--high);cursor:pointer;font-size:10px;">×</button>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        window.removeTz = (i) => {
+            if (state.timezones[i].tz !== 'local') {
+                state.timezones.splice(i, 1);
+                renderTimezones();
+                renderTzList();
+            }
+        };
+        
+        function renderTimezones() {
+            const container = document.getElementById('multiClock');
+            const btn = container.querySelector('.clock-manage-btn');
+            container.innerHTML = '';
+            state.timezones.forEach(t => {
+                container.innerHTML += `
+                    <div class="clock-item">
+                        <div class="clock-label">${t.label}</div>
+                        <div class="clock-time-small" data-tz="${t.tz}">--:--:--</div>
+                    </div>`;
+            });
+            container.appendChild(btn || (() => { const b = document.createElement('button'); b.className = 'clock-manage-btn'; b.id = 'tzBtn'; b.textContent = 'TZ'; return b; })());
+            document.getElementById('tzBtn').onclick = () => {
+                renderTzList();
+                document.getElementById('tzPopover').style.display = 'block';
+            };
+            updateClocks();
+        }
+        
+        // ===== SECTIONS =====
+        function toggleSection(id) {
+            document.getElementById(id).classList.toggle('collapsed');
+        }
+        
+        // Section tabs
+        document.querySelectorAll('.section-tabs').forEach(bar => {
+            bar.querySelectorAll('.section-tab').forEach(tab => {
+                tab.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const container = bar.parentElement;
+                    const tabName = tab.dataset.sectionTab;
+                    bar.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    container.querySelectorAll('.section-tab-panel').forEach(p => {
+                        p.style.display = p.id === tabName ? 'block' : 'none';
+                    });
+                });
+            });
+        });
+        
+        // Hide done filter
+        document.querySelectorAll('.todo-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.todo-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderTodos();
+            });
+        });
+        
+        // ===== NOTIFICATIONS =====
+        document.querySelectorAll('.notif-star').forEach(star => {
+            star.addEventListener('click', e => {
+                e.stopPropagation();
+                star.classList.toggle('starred');
+                star.textContent = star.classList.contains('starred') ? '★' : '☆';
+            });
+        });
+        
+        document.querySelectorAll('.notif-select').forEach(sel => {
+            sel.addEventListener('click', e => {
+                e.stopPropagation();
+                sel.classList.toggle('selected');
+                sel.textContent = sel.classList.contains('selected') ? '✓' : '';
+            });
+        });
+        
+        document.querySelectorAll('.notif-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.notif-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.notif-item').forEach(item => {
+                    item.style.display = filter === 'all' || item.dataset.source === filter ? '' : 'none';
+                });
+            });
+        });
+        
+        // Taskify
+        document.querySelectorAll('.taskify-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                const notif = btn.closest('.notif-item');
+                const title = notif.querySelector('.notif-title')?.textContent || 'New task';
+                state.todos.unshift({
+                    id: state.nextId++,
+                    title: title,
+                    status: 'not-started',
+                    priority: null,
+                    timer: { running: false, elapsed: 0 },
+                    labels: [],
+                    source: 'notification'
+                });
+                const indicator = btn.parentElement.querySelector('.taskify-indicator');
+                if (indicator) indicator.hidden = false;
+                btn.disabled = true;
+                btn.textContent = 'Added';
+                renderTodos();
+            });
+        });
+        
+        // Email resolve
+        document.querySelectorAll('.email-resolve-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                const email = btn.closest('.email-item');
+                email.dataset.needsResponse = 'false';
+                const dot = email.querySelector('.needs-response-dot');
+                if (dot) dot.style.display = 'none';
+                btn.textContent = 'Resolved';
+                btn.disabled = true;
+            });
+        });
+        
+        // ===== TIMELOG EXPORT =====
+        document.getElementById('timelogExport').addEventListener('click', () => {
+            const rows = [['Date', 'Task', 'Duration']];
+            document.querySelectorAll('.timelog-day').forEach(day => {
+                const date = day.dataset.date;
+                day.querySelectorAll('.timelog-entry').forEach(entry => {
+                    const task = entry.querySelector('.timelog-task')?.textContent || '';
+                    const dur = entry.querySelector('.timelog-total')?.textContent || '';
+                    rows.push([date, task, dur]);
+                });
+            });
+            const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'timelog.csv';
+            a.click();
+        });
+        
+        // ===== HELP =====
+        document.getElementById('helpBtn').addEventListener('click', () => {
+            document.getElementById('helpOverlay').style.display = 'flex';
+        });
+        document.getElementById('helpClose').addEventListener('click', () => {
+            document.getElementById('helpOverlay').style.display = 'none';
+        });
+        
+        // ===== KEYBOARD =====
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT') return;
+            
+            if (e.key === '?') {
+                e.preventDefault();
+                document.getElementById('helpOverlay').style.display = 'flex';
+                return;
+            }
+            if (e.key === 'Escape') {
+                document.getElementById('helpOverlay').style.display = 'none';
+                document.getElementById('tzPopover').style.display = 'none';
+                document.body.classList.remove('todo-focus');
+                return;
+            }
+            if (e.key === 't') {
+                e.preventDefault();
+                document.body.classList.toggle('todo-focus');
+                return;
+            }
+            if (e.key === 'a') {
+                e.preventDefault();
+                document.getElementById('todoInput').focus();
+                return;
+            }
+            if (e.key === 'h') {
+                const hideBtn = document.querySelector('.todo-filter-btn[data-filter="hide-done"]');
+                if (hideBtn) hideBtn.click();
+                return;
+            }
+            
+            // Navigation
+            if (e.key === 'j' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                state.selectedTodo = Math.min(state.selectedTodo + 1, state.todos.length - 1);
+                renderTodos();
+            }
+            if (e.key === 'k' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                state.selectedTodo = Math.max(state.selectedTodo - 1, 0);
+                renderTodos();
+            }
+            
+            // Actions on selected
+            const todo = state.todos[state.selectedTodo];
+            if (!todo) return;
+            
+            if (e.key === 'p') {
+                e.preventDefault();
+                if (todo.timer.running) pauseTimer(todo);
+                else startTimer(todo);
+                renderTodos();
+            }
+            if (e.key === 's') {
+                e.preventDefault();
+                const curr = STATUS_CYCLE.indexOf(todo.status);
+                todo.status = STATUS_CYCLE[(curr + 1) % STATUS_CYCLE.length];
+                renderTodos();
+            }
+            if (e.key === 'd') {
+                e.preventDefault();
+                state.todos.splice(state.selectedTodo, 1);
+                state.selectedTodo = Math.min(state.selectedTodo, state.todos.length - 1);
+                renderTodos();
+            }
+            if (e.key === 'g') {
+                e.preventDefault();
+                todo.title = '→ ' + todo.title.replace(/^→\s*/, '');
+                renderTodos();
+            }
+        });
+        
+        // Focus buttons
+        document.getElementById('focusBtn').addEventListener('click', () => {
+            document.body.classList.toggle('todo-focus');
+        });
+        document.getElementById('addTaskBtn').addEventListener('click', () => {
+            document.getElementById('todoInput').focus();
+        });
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            const todo = state.todos[state.selectedTodo];
+            if (todo) {
+                todo.title = '→ ' + todo.title.replace(/^→\s*/, '');
+                renderTodos();
+            }
+        });
+        
+        // Pinned timer controls
+        document.querySelectorAll('.pinned-timer-btn').forEach((btn, i) => {
+            btn.addEventListener('click', () => {
+                const running = state.todos.find(t => t.timer.running);
+                if (!running) return;
+                if (i === 0) pauseTimer(running);
+                else if (i === 1) stopTimer(running);
+                else if (i === 2) { stopTimer(running); running.status = 'done'; }
+                renderTodos();
+            });
+        });
+        
+        // Simulate battery
+        if ('getBattery' in navigator) {
+            navigator.getBattery().then(b => {
+                function update() {
+                    const pct = Math.round(b.level * 100);
+                    document.getElementById('batteryFill').style.width = pct + '%';
+                    document.getElementById('batteryLabel').textContent = pct + '%' + (b.charging ? ' ⚡' : '');
+                    // Color thresholds
+                    const fill = document.getElementById('batteryFill');
+                    fill.classList.remove('warning', 'critical');
+                    if (pct <= 10) fill.classList.add('critical');
+                    else if (pct <= 20) fill.classList.add('warning');
+                }
+                update();
+                b.addEventListener('levelchange', update);
+                b.addEventListener('chargingchange', update);
+            });
+        }
+        
+        // ===== INIT =====
+        createTzPopover();
+        renderTodos();
+        setInterval(() => {
+            updateClocks();
+            updateCalendarCountdowns();
+            updatePinnedTimer();
+            // Update running timer displays
+            document.querySelectorAll('.todo-item').forEach(item => {
+                const idx = parseInt(item.dataset.idx);
+                const todo = state.todos[idx];
+                if (todo?.timer.running) {
+                    item.querySelector('.todo-timer').textContent = formatDuration(getElapsed(todo));
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

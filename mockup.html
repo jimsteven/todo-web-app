@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task no Jutsu - Hierarchy Mockups</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg: #0b0b0f;
+            --surface: #13131a;
+            --surface-alt: #1a1a24;
+            --border: #25252f;
+            --text: #e8e8ed;
+            --text-dim: #6b6b7b;
+            --accent: #6ee7b7;
+            --accent-dim: #065f46;
+            --high: #fb7185;
+            --medium: #fcd34d;
+            --low: #67e8f9;
+        }
+        
+        body {
+            font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+        }
+        
+        .mockups {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .mockup {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .mockup-title {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .mockup-badge {
+            font-size: 8px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .badge-simple { background: var(--accent-dim); color: var(--accent); }
+        .badge-balanced { background: rgba(103,232,249,0.2); color: var(--low); }
+        .badge-recommended { background: rgba(251,191,36,0.2); color: var(--medium); }
+        
+        .mockup-body {
+            padding: 16px;
+        }
+        
+        .mockup-desc {
+            font-size: 10px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border);
+        }
+        
+        .mockup-desc strong {
+            color: var(--accent);
+        }
+        
+        /* ===== APPROACH 1: Sidebar Tree ===== */
+        .approach1 {
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            min-height: 320px;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background: var(--surface);
+            padding: 12px;
+        }
+        
+        .sidebar-title {
+            font-size: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+        
+        .tree-item {
+            padding: 6px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .tree-item:hover {
+            background: var(--surface-alt);
+        }
+        
+        .tree-item.active {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+        
+        .tree-goal {
+            margin-bottom: 4px;
+        }
+        
+        .tree-project {
+            margin-left: 16px;
+            font-size: 9px;
+            color: var(--text-dim);
+        }
+        
+        .tree-project.active {
+            color: var(--accent);
+        }
+        
+        .tree-arrow {
+            font-size: 8px;
+            color: var(--text-dim);
+        }
+        
+        .tree-progress {
+            margin-left: auto;
+            font-size: 8px;
+            color: var(--text-dim);
+        }
+        
+        .main-pane {
+            flex: 1;
+            background: var(--bg);
+            padding: 12px;
+        }
+        
+        .breadcrumb {
+            font-size: 9px;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .breadcrumb span {
+            color: var(--accent);
+        }
+        
+        .breadcrumb-sep {
+            color: var(--border);
+        }
+        
+        .progress-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 10px;
+            background: var(--surface);
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 10px;
+        }
+        
+        .progress-bar {
+            width: 80px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .progress-pct {
+            color: var(--accent);
+        }
+        
+        .momentum {
+            color: var(--accent);
+            font-size: 9px;
+        }
+        
+        .momentum.down { color: var(--high); }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: var(--surface);
+            border-radius: 4px;
+            font-size: 10px;
+        }
+        
+        .task-check {
+            width: 12px;
+            height: 12px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+        }
+        
+        .task-check.done {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .task-priority {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        
+        .priority-high { background: var(--high); }
+        .priority-medium { background: var(--medium); }
+        .priority-low { background: var(--low); }
+        
+        .task-text {
+            flex: 1;
+        }
+        
+        .task-text.done {
+            text-decoration: line-through;
+            color: var(--text-dim);
+        }
+        
+        .task-source {
+            font-size: 7px;
+            padding: 2px 4px;
+            background: var(--surface-alt);
+            border-radius: 2px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        
+        .task-source.slack { color: var(--accent); }
+        .task-source.email { color: var(--high); }
+        
+        /* ===== APPROACH 2: Zoomable List ===== */
+        .approach2 {
+            min-height: 320px;
+        }
+        
+        .scope-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--surface-alt);
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 10px;
+        }
+        
+        .scope-label {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+        
+        .scope-chip {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            color: var(--accent);
+            font-size: 9px;
+        }
+        
+        .scope-chip .close {
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        
+        .scope-chip .close:hover {
+            opacity: 1;
+        }
+        
+        .scope-progress {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .task-context {
+            font-size: 8px;
+            color: var(--text-dim);
+            margin-left: 26px;
+            margin-top: 2px;
+        }
+        
+        .task-context span {
+            color: var(--accent);
+        }
+        
+        .task-item-wrap {
+            margin-bottom: 8px;
+        }
+        
+        .pulse-strip {
+            display: flex;
+            gap: 16px;
+            padding: 8px 12px;
+            background: var(--surface);
+            border-radius: 4px;
+            margin-top: 16px;
+            font-size: 9px;
+        }
+        
+        .pulse-label {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+        
+        .pulse-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .pulse-up { color: var(--accent); }
+        .pulse-down { color: var(--high); }
+        .pulse-flat { color: var(--text-dim); }
+        
+        /* ===== APPROACH 3: Daily Focus Home ===== */
+        .approach3 {
+            min-height: 400px;
+        }
+        
+        .focus-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-count {
+            font-size: 8px;
+            padding: 2px 6px;
+            background: var(--surface-alt);
+            border-radius: 3px;
+        }
+        
+        .focus-task {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 12px;
+            background: var(--surface);
+            border-radius: 4px;
+            margin-bottom: 6px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .focus-task.high { border-left-color: var(--high); }
+        .focus-task.medium { border-left-color: var(--medium); }
+        
+        .focus-task-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .focus-task-context {
+            font-size: 8px;
+            color: var(--text-dim);
+            margin-top: 4px;
+            margin-left: 20px;
+        }
+        
+        .focus-task-context .goal {
+            color: var(--accent);
+        }
+        
+        .focus-task-context .project {
+            color: var(--low);
+        }
+        
+        .goal-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .goal-card {
+            padding: 12px;
+            background: var(--surface);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .goal-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .goal-name {
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .goal-momentum {
+            font-size: 10px;
+        }
+        
+        .goal-progress {
+            margin-bottom: 8px;
+        }
+        
+        .goal-progress-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        
+        .goal-progress-fill {
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .goal-progress-text {
+            font-size: 8px;
+            color: var(--text-dim);
+        }
+        
+        .goal-next {
+            font-size: 9px;
+            color: var(--text-dim);
+            padding: 6px 8px;
+            background: var(--bg);
+            border-radius: 3px;
+        }
+        
+        .goal-next strong {
+            color: var(--text);
+            font-weight: normal;
+        }
+        
+        .inbox-section {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .inbox-item {
+            flex: 1;
+            padding: 8px 10px;
+            background: var(--surface);
+            border-radius: 4px;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .inbox-icon {
+            font-size: 10px;
+        }
+        
+        .inbox-count {
+            margin-left: auto;
+            padding: 2px 6px;
+            background: var(--surface-alt);
+            border-radius: 3px;
+            font-size: 8px;
+        }
+        
+        .inbox-item.slack .inbox-icon { color: var(--accent); }
+        .inbox-item.email .inbox-icon { color: var(--high); }
+        .inbox-item.meeting .inbox-icon { color: var(--low); }
+        
+        /* Pros/Cons */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+        
+        .pros, .cons {
+            font-size: 9px;
+        }
+        
+        .pros-title, .cons-title {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        
+        .pros-title { color: var(--accent); }
+        .cons-title { color: var(--high); }
+        
+        .pros li, .cons li {
+            margin-left: 12px;
+            margin-bottom: 3px;
+            color: var(--text-dim);
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 40px;
+            padding: 16px;
+            background: var(--surface);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .legend-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            font-size: 9px;
+        }
+        
+        .legend-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .legend-label {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+        }
+        
+        .legend-value {
+            color: var(--text);
+        }
+        
+        .effort-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 8px;
+            text-transform: uppercase;
+        }
+        
+        .effort-s { background: var(--accent-dim); color: var(--accent); }
+        .effort-m { background: rgba(103,232,249,0.2); color: var(--low); }
+        .effort-l { background: rgba(251,191,36,0.2); color: var(--medium); }
+    </style>
+</head>
+<body>
+    <h1>Goal Hierarchy Mockups</h1>
+    <p class="subtitle">8 approaches + Interactive Goals Section Prototype</p>
+    
+    <div class="mockups">
+        
+        <!-- ===== INTERACTIVE GOALS SECTION PROTOTYPE ===== -->
+        <div style="margin: 0 0 40px; text-align: center;">
+            <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">✦ Interactive Goals Section Prototype ✦</div>
+            <div style="font-size: 9px; color: var(--text-dim);">Functional mockup — click to expand/collapse, add goals/projects/tasks, edit titles inline</div>
+        </div>
+        
+        <div class="mockup" id="goalsPrototype">
+            <div class="mockup-header">
+                <div class="mockup-title">Goals Section (Approach C + Scorecards)</div>
+                <div class="mockup-badge badge-recommended">Chosen Design</div>
+            </div>
+            <div class="mockup-body" style="padding: 12px;">
+                
+                <!-- Goals Section -->
+                <section id="goalsSection" class="goals-section">
+                    
+                    <!-- Quick add goal -->
+                    <div class="goals-quickadd">
+                        <input id="goalQuickInput" type="text" placeholder="Add a goal… (Enter)" class="goal-input" />
+                        <button id="goalQuickAddBtn" class="goal-add-btn">+ Goal</button>
+                    </div>
+                    
+                    <!-- Collapsible tree -->
+                    <div id="goalsTree"></div>
+                    
+                    <!-- Today's Focus Swimlane -->
+                    <div class="swimlane" id="todayFocusSwimlane" style="display: none;">
+                        <div class="swimlane-header">
+                            <span>🎯 Today's Focus</span>
+                            <span class="swimlane-count" id="focusCount">0</span>
+                        </div>
+                        <div id="focusTasksList" class="focus-tasks-list"></div>
+                    </div>
+                    
+                    <!-- Goal Scorecards -->
+                    <div class="scorecards-section">
+                        <div class="section-label">Goal Scorecards</div>
+                        <div id="goalScorecards" class="goal-scorecards-grid"></div>
+                    </div>
+                    
+                </section>
+                
+            </div>
+        </div>
+        
+        <!-- ===== APPROACH C INLINE VARIANT ===== -->
+        <div class="mockup" id="goalsPrototypeInline">
+            <div class="mockup-header">
+                <div class="mockup-title">Goals Section (Approach C Style)</div>
+                <div class="mockup-badge badge-balanced">Alt View</div>
+            </div>
+            <div class="mockup-body" style="padding: 12px;">
+                <div class="mockup-desc">
+                    <strong>Collapsible headers inline.</strong> Mirrors Approach C layout with micro labels and inline progress bars, using the same data as the interactive prototype.
+                </div>
+                <section id="goalsSectionInline" class="goals-section-inline">
+                    <div id="goalsInlineList" class="inline-goals-stack"></div>
+                </section>
+            </div>
+        </div>
+        
+        <style>
+            /* ===== GOALS SECTION STYLES ===== */
+            .goals-section {
+                font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+            }
+            
+            .goals-quickadd {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+            
+            .goal-input {
+                flex: 1;
+                padding: 6px 10px;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 4px;
+                color: var(--text);
+                font-size: 10px;
+                font-family: inherit;
+            }
+            
+            .goal-input:focus {
+                outline: none;
+                border-color: var(--accent);
+            }
+            
+            .goal-add-btn {
+                padding: 6px 12px;
+                background: var(--accent-dim);
+                border: 1px solid var(--accent);
+                border-radius: 4px;
+                color: var(--accent);
+                font-size: 9px;
+                font-family: inherit;
+                cursor: pointer;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            
+            .goal-add-btn:hover {
+                background: var(--accent);
+                color: var(--bg);
+            }
+            
+            /* Approach C inline variant */
+            #goalsPrototypeInline.mockup {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            #goalsPrototypeInline .mockup-header {
+                background: transparent;
+                border: none;
+                padding: 0 4px 6px;
+            }
+            
+            #goalsPrototypeInline .mockup-body {
+                padding: 0 4px 12px;
+            }
+            
+            .goals-section-inline {
+                font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+            }
+            
+            .inline-goals-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .inline-goal-block {
+                padding: 4px 0;
+            }
+            
+            .inline-project-block {
+                margin-top: 4px;
+            }
+            
+            .inline-goal-header,
+            .inline-project-header {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 8px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                cursor: pointer;
+            }
+            
+            .inline-goal-header {
+                color: var(--accent);
+                padding: 2px 0;
+            }
+            
+            .inline-goal-header.collapsed {
+                color: var(--text-dim);
+                background: transparent;
+            }
+            
+            .inline-project-header {
+                color: var(--low);
+                padding: 3px 0;
+                margin: 4px 0 2px 10px;
+            }
+            
+            .inline-project-header.collapsed {
+                color: var(--text-dim);
+                background: transparent;
+            }
+            
+            .inline-toggle {
+                width: 10px;
+                font-size: 8px;
+                color: var(--text-dim);
+                text-align: center;
+            }
+            
+            .inline-label {
+                padding: 1px 4px;
+                background: var(--bg);
+                border-radius: 2px;
+                color: var(--text-dim);
+                font-size: 7px;
+            }
+            
+            .inline-title {
+                font-size: 11px;
+                color: var(--text);
+            }
+            
+            .inline-mini-bar {
+                width: 48px;
+                height: 2px;
+                background: var(--border);
+                border-radius: 1px;
+                overflow: hidden;
+            }
+            
+            .inline-mini-bar .fill {
+                height: 100%;
+                background: var(--accent);
+            }
+            
+            .inline-project-header .inline-mini-bar .fill {
+                background: var(--low);
+            }
+            
+            .inline-stat, .inline-count {
+                font-size: 7px;
+                color: var(--text-dim);
+            }
+            
+            .inline-goal-body, .inline-project-body {
+                margin-top: 6px;
+                padding-left: 12px;
+            }
+            
+            .inline-project-body {
+                margin-left: 10px;
+            }
+            
+            .inline-goal-body.hidden,
+            .inline-project-body.hidden {
+                display: none;
+            }
+            
+            .inline-task-row {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 8px;
+                background: var(--surface);
+                border-radius: 3px;
+                font-size: 10px;
+                margin: 4px 0 0 4px;
+            }
+            
+            .inline-task-row.project {
+                margin-left: 12px;
+                background: var(--surface-alt);
+            }
+            
+            .inline-task-title {
+                flex: 1;
+            }
+            
+            .inline-focus-pill {
+                font-size: 7px;
+                padding: 2px 4px;
+                background: var(--accent-dim);
+                border: 1px solid var(--accent);
+                border-radius: 2px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color: var(--accent);
+            }
+            
+            .inline-empty {
+                font-size: 8px;
+                color: var(--text-dim);
+                margin: 4px 0 0 4px;
+            }
+            
+            /* ===== Flat Approach C-style tree (Goals section) ===== */
+            :root {
+                --tree-indent: 14px;
+                --tree-row-pad-y: 4px;
+                --tree-row-pad-x: 4px;
+            }
+            
+            /* De-box the containers */
+            .goal-group,
+            .project-group {
+                border: none;
+                border-radius: 0;
+                background: transparent;
+                margin: 0 0 4px 0;
+                overflow: visible;
+            }
+            
+            .project-group {
+                margin: 2px 0 4px 0;
+            }
+            
+            /* Separator between goals */
+            .goal-group + .goal-group {
+                margin-top: 8px;
+                padding-top: 8px;
+                border-top: 1px solid var(--border);
+            }
+            
+            /* Tree node indentation via CSS variable */
+            .tree-node { --level: 0; }
+            
+            /* Flat header rows (Approach C micro-typography) */
+            .group-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                font-size: 8px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: var(--tree-row-pad-y) var(--tree-row-pad-x);
+                padding-left: calc(var(--tree-row-pad-x) + (var(--level) * var(--tree-indent)));
+                cursor: pointer;
+                user-select: none;
+            }
+            
+            .group-header:hover {
+                background: rgba(255,255,255,0.03);
+            }
+            
+            .project-group .group-header {
+                background: transparent;
+            }
+            
+            .group-left {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                min-width: 0;
+                flex: 1;
+            }
+            
+            .group-toggle {
+                width: 10px;
+                font-size: 8px;
+                color: var(--text-dim);
+                transition: transform 0.15s;
+                text-align: center;
+            }
+            
+            .group-toggle.collapsed {
+                transform: rotate(-90deg);
+            }
+            
+            /* Flat label (no pill) */
+            .group-label {
+                font-size: 8px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--text-dim);
+                padding: 0;
+                background: transparent;
+                border-radius: 0;
+            }
+            
+            .goal-group .group-label { color: var(--accent); }
+            .project-group .group-label { color: var(--low); }
+            
+            /* Title inherits row typography */
+            .group-title {
+                font-size: inherit;
+                text-transform: inherit;
+                letter-spacing: inherit;
+                color: var(--text);
+                cursor: text;
+                padding: 0 2px;
+                border-radius: 2px;
+                border: 1px solid transparent;
+                min-width: 60px;
+            }
+            
+            .group-title:hover {
+                border-color: rgba(255,255,255,0.08);
+            }
+            
+            .group-title.editing {
+                background: rgba(0,0,0,0.25);
+                border-color: var(--accent);
+                outline: none;
+            }
+            
+            .group-progress {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 7px;
+                color: var(--text-dim);
+                letter-spacing: 1px;
+            }
+            
+            .progress-bar-mini {
+                width: 40px;
+                height: 2px;
+                background: var(--border);
+                border-radius: 1px;
+                overflow: hidden;
+            }
+            
+            .progress-bar-mini .fill {
+                height: 100%;
+                background: var(--accent);
+                transition: width 0.3s;
+            }
+            
+            /* Minimal action buttons */
+            .group-actions {
+                display: flex;
+                gap: 4px;
+                opacity: 0;
+                transition: opacity 0.15s;
+            }
+            
+            .group-header:hover .group-actions {
+                opacity: 1;
+            }
+            
+            .group-action-btn {
+                padding: 0 4px;
+                background: transparent;
+                border: none;
+                color: var(--text-dim);
+                font-size: 8px;
+                font-family: inherit;
+                cursor: pointer;
+            }
+            
+            .group-action-btn:hover {
+                color: var(--accent);
+            }
+            
+            /* Body indentation */
+            .group-body {
+                padding: 2px 0 4px calc(var(--tree-row-pad-x) + ((var(--level) + 1) * var(--tree-indent)));
+            }
+            
+            .group-body.hidden {
+                display: none;
+            }
+            
+            .project-group .group-body {
+                padding: 2px 0 4px calc(var(--tree-row-pad-x) + ((var(--level) + 1) * var(--tree-indent)));
+            }
+            
+            /* Task items */
+            .task-item-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 8px;
+                background: var(--surface);
+                border-radius: 4px;
+                margin-bottom: 4px;
+                font-size: 10px;
+            }
+            
+            .project-group .task-item-row {
+                background: var(--surface-alt);
+            }
+            
+            .task-checkbox {
+                width: 12px;
+                height: 12px;
+                border: 1px solid var(--border);
+                border-radius: 3px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 8px;
+                color: transparent;
+            }
+            
+            .task-checkbox.done {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--bg);
+            }
+            
+            .task-priority {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+            }
+            
+            .task-priority.high { background: var(--high); }
+            .task-priority.medium { background: var(--medium); }
+            .task-priority.low { background: var(--low); }
+            
+            .task-text {
+                flex: 1;
+                cursor: text;
+                padding: 2px 4px;
+                border-radius: 3px;
+                border: 1px solid transparent;
+            }
+            
+            .task-text:hover {
+                border-color: var(--border);
+            }
+            
+            .task-text.editing {
+                background: var(--bg);
+                border-color: var(--accent);
+                outline: none;
+            }
+            
+            .task-text.done {
+                text-decoration: line-through;
+                color: var(--text-dim);
+            }
+            
+            .task-focus-btn {
+                padding: 2px 5px;
+                background: transparent;
+                border: 1px dashed var(--border);
+                border-radius: 3px;
+                color: var(--text-dim);
+                font-size: 8px;
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity 0.15s;
+            }
+            
+            .task-item-row:hover .task-focus-btn {
+                opacity: 1;
+            }
+            
+            .task-focus-btn.focused {
+                background: var(--accent-dim);
+                border: 1px solid var(--accent);
+                color: var(--accent);
+                opacity: 1;
+            }
+            
+            .task-context {
+                font-size: 8px;
+                color: var(--text-dim);
+            }
+            
+            .task-context .goal { color: var(--accent); }
+            .task-context .project { color: var(--low); }
+            
+            /* Add task inline */
+            .add-task-row {
+                display: flex;
+                gap: 6px;
+                margin-top: 6px;
+            }
+            
+            .add-task-input {
+                flex: 1;
+                padding: 4px 8px;
+                background: var(--bg);
+                border: 1px dashed var(--border);
+                border-radius: 3px;
+                color: var(--text);
+                font-size: 9px;
+                font-family: inherit;
+            }
+            
+            .add-task-input:focus {
+                outline: none;
+                border-style: solid;
+                border-color: var(--accent);
+            }
+            
+            /* Swimlane */
+            .swimlane {
+                margin: 16px 0;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                overflow: hidden;
+            }
+            
+            .swimlane-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 12px;
+                background: var(--accent-dim);
+                border-bottom: 1px solid var(--accent);
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--accent);
+            }
+            
+            .swimlane-count {
+                font-size: 9px;
+                padding: 2px 6px;
+                background: var(--accent);
+                color: var(--bg);
+                border-radius: 3px;
+            }
+            
+            .focus-tasks-list {
+                padding: 8px;
+            }
+            
+            .focus-task-item {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                padding: 8px 10px;
+                background: var(--surface);
+                border-radius: 4px;
+                margin-bottom: 4px;
+                border-left: 3px solid var(--accent);
+            }
+            
+            .focus-task-main {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 11px;
+            }
+            
+            .focus-task-context {
+                font-size: 8px;
+                color: var(--text-dim);
+                margin-left: 20px;
+            }
+            
+            /* Section label */
+            .section-label {
+                font-size: 9px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--text-dim);
+                margin: 16px 0 8px;
+                padding-bottom: 4px;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            /* Scorecards */
+            .goal-scorecards-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 8px;
+            }
+            
+            .scorecard {
+                padding: 10px;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+            }
+            
+            .scorecard-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 8px;
+            }
+            
+            .scorecard-name {
+                font-size: 11px;
+                font-weight: 500;
+            }
+            
+            .scorecard-momentum {
+                font-size: 9px;
+            }
+            
+            .scorecard-momentum.up { color: var(--accent); }
+            .scorecard-momentum.down { color: var(--high); }
+            
+            .scorecard-progress {
+                margin-bottom: 8px;
+            }
+            
+            .scorecard-bar {
+                height: 4px;
+                background: var(--border);
+                border-radius: 2px;
+                overflow: hidden;
+                margin-bottom: 4px;
+            }
+            
+            .scorecard-bar .fill {
+                height: 100%;
+                background: var(--accent);
+            }
+            
+            .scorecard-stats {
+                font-size: 8px;
+                color: var(--text-dim);
+            }
+            
+            .scorecard-next {
+                font-size: 9px;
+                color: var(--text-dim);
+                padding: 6px 8px;
+                background: var(--bg);
+                border-radius: 3px;
+            }
+            
+            .scorecard-next strong {
+                color: var(--text);
+                font-weight: normal;
+            }
+        </style>
+        
+        <script>
+        (function() {
+            // ===== STATE =====
+            const state = {
+                goals: [
+                    { id: 'g1', title: 'Career Growth', status: 'active', collapsed: false, order: 1 },
+                    { id: 'g2', title: 'Health & Fitness', status: 'active', collapsed: true, order: 2 },
+                ],
+                projects: [
+                    { id: 'p1', goalId: 'g1', title: 'Auth System Overhaul', status: 'active', collapsed: false, order: 1 },
+                    { id: 'p2', goalId: 'g1', title: 'Learn Rust', status: 'active', collapsed: true, order: 2 },
+                    { id: 'p3', goalId: 'g2', title: 'Daily Habits', status: 'active', collapsed: false, order: 1 },
+                ],
+                tasks: [
+                    { id: 't1', goalId: 'g1', projectId: 'p1', text: 'Refactor login flow', done: false, priority: 'high', focusDate: getTodayISO() },
+                    { id: 't2', goalId: 'g1', projectId: 'p1', text: 'Add OAuth2 support', done: false, priority: 'medium', focusDate: null },
+                    { id: 't3', goalId: 'g1', projectId: 'p1', text: 'Write auth documentation', done: true, priority: 'low', focusDate: null },
+                    { id: 't4', goalId: 'g1', projectId: 'p2', text: 'Complete chapter 3', done: false, priority: 'medium', focusDate: null },
+                    { id: 't5', goalId: 'g1', projectId: null, text: 'Review PRs weekly', done: false, priority: 'low', focusDate: getTodayISO() },
+                    { id: 't6', goalId: 'g2', projectId: 'p3', text: '30 min workout', done: false, priority: 'high', focusDate: getTodayISO() },
+                    { id: 't7', goalId: 'g2', projectId: null, text: 'Drink 8 glasses water', done: false, priority: 'low', focusDate: null },
+                ],
+                nextId: 100,
+            };
+            
+            function getTodayISO() {
+                return new Date().toISOString().slice(0, 10);
+            }
+            
+            function genId(prefix) {
+                return prefix + '_' + (state.nextId++);
+            }
+            
+            // ===== HELPERS =====
+            function getProjectsByGoal(goalId) {
+                return state.projects.filter(p => p.goalId === goalId).sort((a,b) => a.order - b.order);
+            }
+            
+            function getTasksByGoal(goalId) {
+                return state.tasks.filter(t => t.goalId === goalId && !t.projectId);
+            }
+            
+            function getTasksByProject(projectId) {
+                return state.tasks.filter(t => t.projectId === projectId);
+            }
+            
+            function getGoalProgress(goalId) {
+                const tasks = state.tasks.filter(t => t.goalId === goalId);
+                if (tasks.length === 0) return 0;
+                const done = tasks.filter(t => t.done).length;
+                return Math.round((done / tasks.length) * 100);
+            }
+            
+            function getProjectProgress(projectId) {
+                const tasks = getTasksByProject(projectId);
+                if (tasks.length === 0) return 0;
+                const done = tasks.filter(t => t.done).length;
+                return Math.round((done / tasks.length) * 100);
+            }
+            
+            function getFocusedTasks() {
+                const today = getTodayISO();
+                return state.tasks.filter(t => t.focusDate === today && !t.done);
+            }
+            
+            function getGoalBreadcrumb(task) {
+                const goal = state.goals.find(g => g.id === task.goalId);
+                const project = task.projectId ? state.projects.find(p => p.id === task.projectId) : null;
+                if (!goal) return '';
+                return project ? `${goal.title} / ${project.title}` : goal.title;
+            }
+            
+            // ===== RENDER =====
+            function render() {
+                renderGoalsTree();
+                renderGoalsInline();
+                renderFocusSwimlane();
+                renderScorecards();
+            }
+            
+            function renderGoalsTree() {
+                const container = document.getElementById('goalsTree');
+                if (!container) return;
+                
+                let html = '';
+                state.goals.forEach(goal => {
+                    const progress = getGoalProgress(goal.id);
+                    const projects = getProjectsByGoal(goal.id);
+                    const goalTasks = getTasksByGoal(goal.id);
+                    const totalTasks = state.tasks.filter(t => t.goalId === goal.id).length;
+                    const doneTasks = state.tasks.filter(t => t.goalId === goal.id && t.done).length;
+                    
+                    html += `
+                    <div class="goal-group tree-node" style="--level:0" data-goal-id="${goal.id}">
+                        <div class="group-header" data-action="toggle-goal" data-id="${goal.id}">
+                            <div class="group-left">
+                                <div class="group-toggle ${goal.collapsed ? 'collapsed' : ''}">▾</div>
+                                <div class="group-label">Goal:</div>
+                                <div class="group-title" contenteditable="false" data-action="edit-title" data-type="goal" data-id="${goal.id}">${goal.title}</div>
+                                <div class="group-progress">
+                                    <div class="progress-bar-mini"><div class="fill" style="width: ${progress}%"></div></div>
+                                    <span>${progress}%</span>
+                                </div>
+                            </div>
+                            <div class="group-actions">
+                                <button class="group-action-btn" data-action="add-project" data-goal-id="${goal.id}">+Proj</button>
+                                <button class="group-action-btn" data-action="add-task-goal" data-goal-id="${goal.id}">+Task</button>
+                            </div>
+                        </div>
+                        <div class="group-body ${goal.collapsed ? 'hidden' : ''}">
+                            ${renderGoalTasks(goalTasks)}
+                            ${projects.map(p => renderProject(p)).join('')}
+                        </div>
+                    </div>`;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            function renderGoalsInline() {
+                const container = document.getElementById('goalsInlineList');
+                if (!container) return;
+                
+                container.innerHTML = state.goals.map(goal => {
+                    const progress = getGoalProgress(goal.id);
+                    const projects = getProjectsByGoal(goal.id);
+                    const goalTasks = getTasksByGoal(goal.id);
+                    const totalTasks = state.tasks.filter(t => t.goalId === goal.id).length;
+                    const doneTasks = state.tasks.filter(t => t.goalId === goal.id && t.done).length;
+                    
+                    return `
+                    <div class="inline-goal-block">
+                        <div class="inline-goal-header ${goal.collapsed ? 'collapsed' : ''}" data-action="toggle-goal" data-id="${goal.id}">
+                            <span class="inline-toggle">${goal.collapsed ? '▸' : '▾'}</span>
+                            <span class="inline-label">Goal</span>
+                            <span class="inline-title">${goal.title}</span>
+                            <div class="inline-mini-bar"><div class="fill" style="width: ${progress}%"></div></div>
+                            <span class="inline-stat">${progress}%</span>
+                            <span class="inline-count">${doneTasks}/${totalTasks}</span>
+                        </div>
+                        <div class="inline-goal-body ${goal.collapsed ? 'hidden' : ''}">
+                            ${goalTasks.map(t => renderInlineTask(t, 'goal')).join('')}
+                            ${projects.map(p => renderInlineProject(p)).join('')}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            function renderInlineProject(project) {
+                const tasks = getTasksByProject(project.id);
+                
+                return `
+                <div class="inline-project-block">
+                    <div class="inline-project-header ${project.collapsed ? 'collapsed' : ''}" data-action="toggle-project" data-id="${project.id}">
+                        <span class="inline-toggle">${project.collapsed ? '▸' : '▾'}</span>
+                        <span class="inline-label">Proj</span>
+                        <span class="inline-title">${project.title}</span>
+                        <span class="inline-count">(${tasks.length})</span>
+                    </div>
+                    <div class="inline-project-body ${project.collapsed ? 'hidden' : ''}">
+                        ${tasks.length ? tasks.map(t => renderInlineTask(t, 'project')).join('') : '<div class="inline-empty">No tasks yet</div>'}
+                    </div>
+                </div>`;
+            }
+            
+            function renderInlineTask(task, level) {
+                const today = getTodayISO();
+                const isFocused = task.focusDate === today;
+                
+                return `
+                <div class="inline-task-row ${level === 'project' ? 'project' : 'goal'}" data-task-id="${task.id}">
+                    <div class="task-checkbox ${task.done ? 'done' : ''}" data-action="toggle-done" data-id="${task.id}">${task.done ? '✓' : ''}</div>
+                    <div class="task-priority ${task.priority}"></div>
+                    <div class="inline-task-title">${task.text}</div>
+                    ${isFocused ? '<div class="inline-focus-pill">today</div>' : ''}
+                </div>`;
+            }
+            
+            function renderProject(project) {
+                const progress = getProjectProgress(project.id);
+                const tasks = getTasksByProject(project.id);
+                const doneTasks = tasks.filter(t => t.done).length;
+                
+                return `
+                <div class="project-group tree-node" style="--level:1" data-project-id="${project.id}">
+                    <div class="group-header" data-action="toggle-project" data-id="${project.id}">
+                        <div class="group-left">
+                            <div class="group-toggle ${project.collapsed ? 'collapsed' : ''}">▾</div>
+                            <div class="group-label">Project:</div>
+                            <div class="group-title" contenteditable="false" data-action="edit-title" data-type="project" data-id="${project.id}">${project.title}</div>
+                            <div class="group-progress">
+                                <span>(${doneTasks}/${tasks.length})</span>
+                            </div>
+                        </div>
+                        <div class="group-actions">
+                            <button class="group-action-btn" data-action="add-task-project" data-project-id="${project.id}">+Task</button>
+                        </div>
+                    </div>
+                    <div class="group-body ${project.collapsed ? 'hidden' : ''}">
+                        ${renderProjectTasks(tasks)}
+                    </div>
+                </div>`;
+            }
+            
+            function renderGoalTasks(tasks) {
+                if (tasks.length === 0) return '';
+                return tasks.map(t => renderTaskRow(t)).join('');
+            }
+            
+            function renderProjectTasks(tasks) {
+                if (tasks.length === 0) return '<div style="font-size: 9px; color: var(--text-dim); padding: 4px;">No tasks yet</div>';
+                return tasks.map(t => renderTaskRow(t)).join('');
+            }
+            
+            function renderTaskRow(task) {
+                const today = getTodayISO();
+                const isFocused = task.focusDate === today;
+                
+                return `
+                <div class="task-item-row" data-task-id="${task.id}">
+                    <div class="task-checkbox ${task.done ? 'done' : ''}" data-action="toggle-done" data-id="${task.id}">${task.done ? '✓' : ''}</div>
+                    <div class="task-priority ${task.priority}"></div>
+                    <div class="task-text ${task.done ? 'done' : ''}" contenteditable="false" data-action="edit-title" data-type="task" data-id="${task.id}">${task.text}</div>
+                    <button class="task-focus-btn ${isFocused ? 'focused' : ''}" data-action="toggle-focus" data-id="${task.id}">${isFocused ? '🎯' : 'Focus'}</button>
+                </div>`;
+            }
+            
+            function renderFocusSwimlane() {
+                const container = document.getElementById('todayFocusSwimlane');
+                const listContainer = document.getElementById('focusTasksList');
+                const countEl = document.getElementById('focusCount');
+                if (!container || !listContainer) return;
+                
+                const focused = getFocusedTasks();
+                
+                if (focused.length === 0) {
+                    container.style.display = 'none';
+                    return;
+                }
+                
+                container.style.display = 'block';
+                countEl.textContent = focused.length;
+                
+                listContainer.innerHTML = focused.map(task => {
+                    const breadcrumb = getGoalBreadcrumb(task);
+                    return `
+                    <div class="focus-task-item">
+                        <div class="focus-task-main">
+                            <div class="task-checkbox ${task.done ? 'done' : ''}" data-action="toggle-done" data-id="${task.id}">${task.done ? '✓' : ''}</div>
+                            <div class="task-priority ${task.priority}"></div>
+                            <span>${task.text}</span>
+                        </div>
+                        <div class="focus-task-context">
+                            <span class="goal">${breadcrumb}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            function renderScorecards() {
+                const container = document.getElementById('goalScorecards');
+                if (!container) return;
+                
+                container.innerHTML = state.goals.map(goal => {
+                    const progress = getGoalProgress(goal.id);
+                    const tasks = state.tasks.filter(t => t.goalId === goal.id);
+                    const doneTasks = tasks.filter(t => t.done).length;
+                    const nextTask = tasks.find(t => !t.done);
+                    const momentum = Math.floor(Math.random() * 20) - 5; // Mock momentum
+                    
+                    return `
+                    <div class="scorecard">
+                        <div class="scorecard-header">
+                            <div class="scorecard-name">🎯 ${goal.title}</div>
+                            <div class="scorecard-momentum ${momentum >= 0 ? 'up' : 'down'}">${momentum >= 0 ? '↑' : '↓'} ${Math.abs(momentum)}%</div>
+                        </div>
+                        <div class="scorecard-progress">
+                            <div class="scorecard-bar"><div class="fill" style="width: ${progress}%"></div></div>
+                            <div class="scorecard-stats">${progress}% • ${doneTasks}/${tasks.length} tasks</div>
+                        </div>
+                        ${nextTask ? `<div class="scorecard-next">Next: <strong>${nextTask.text}</strong></div>` : ''}
+                    </div>`;
+                }).join('');
+            }
+            
+            // ===== EVENT HANDLERS =====
+            function handleClick(e) {
+                const action = e.target.closest('[data-action]');
+                if (!action) return;
+                
+                const actionType = action.dataset.action;
+                const id = action.dataset.id;
+                
+                switch (actionType) {
+                    case 'toggle-goal':
+                        const goal = state.goals.find(g => g.id === id);
+                        if (goal) { goal.collapsed = !goal.collapsed; render(); }
+                        break;
+                        
+                    case 'toggle-project':
+                        const project = state.projects.find(p => p.id === id);
+                        if (project) { project.collapsed = !project.collapsed; render(); }
+                        break;
+                        
+                    case 'toggle-done':
+                        const task = state.tasks.find(t => t.id === id);
+                        if (task) { task.done = !task.done; render(); }
+                        break;
+                        
+                    case 'toggle-focus':
+                        const focusTask = state.tasks.find(t => t.id === id);
+                        if (focusTask) {
+                            const today = getTodayISO();
+                            focusTask.focusDate = focusTask.focusDate === today ? null : today;
+                            render();
+                        }
+                        break;
+                        
+                    case 'add-project':
+                        const newProjGoalId = action.dataset.goalId;
+                        const newProj = { id: genId('p'), goalId: newProjGoalId, title: 'New Project', status: 'active', collapsed: false, order: 99 };
+                        state.projects.push(newProj);
+                        render();
+                        break;
+                        
+                    case 'add-task-goal':
+                        const taskGoalId = action.dataset.goalId;
+                        const newGoalTask = { id: genId('t'), goalId: taskGoalId, projectId: null, text: 'New task', done: false, priority: 'medium', focusDate: null };
+                        state.tasks.push(newGoalTask);
+                        render();
+                        break;
+                        
+                    case 'add-task-project':
+                        const taskProjId = action.dataset.projectId;
+                        const proj = state.projects.find(p => p.id === taskProjId);
+                        const newProjTask = { id: genId('t'), goalId: proj.goalId, projectId: taskProjId, text: 'New task', done: false, priority: 'medium', focusDate: null };
+                        state.tasks.push(newProjTask);
+                        render();
+                        break;
+                        
+                    case 'edit-title':
+                        e.stopPropagation();
+                        const titleEl = action;
+                        titleEl.contentEditable = 'true';
+                        titleEl.classList.add('editing');
+                        titleEl.focus();
+                        
+                        // Select all text
+                        const range = document.createRange();
+                        range.selectNodeContents(titleEl);
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        break;
+                }
+            }
+            
+            function handleBlur(e) {
+                const el = e.target;
+                if (!el.classList.contains('editing')) return;
+                
+                el.contentEditable = 'false';
+                el.classList.remove('editing');
+                
+                const type = el.dataset.type;
+                const id = el.dataset.id;
+                const newTitle = el.textContent.trim();
+                
+                if (type === 'goal') {
+                    const goal = state.goals.find(g => g.id === id);
+                    if (goal) goal.title = newTitle || 'Untitled Goal';
+                } else if (type === 'project') {
+                    const project = state.projects.find(p => p.id === id);
+                    if (project) project.title = newTitle || 'Untitled Project';
+                } else if (type === 'task') {
+                    const task = state.tasks.find(t => t.id === id);
+                    if (task) task.text = newTitle || 'Untitled Task';
+                }
+                
+                render();
+            }
+            
+            function handleKeydown(e) {
+                if (e.target.classList.contains('editing')) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        e.target.blur();
+                    } else if (e.key === 'Escape') {
+                        e.target.contentEditable = 'false';
+                        e.target.classList.remove('editing');
+                        render(); // Reset to original
+                    }
+                }
+            }
+            
+            function handleQuickAdd(e) {
+                if (e.key === 'Enter') {
+                    const input = document.getElementById('goalQuickInput');
+                    const title = input.value.trim();
+                    if (!title) return;
+                    
+                    state.goals.push({
+                        id: genId('g'),
+                        title: title,
+                        status: 'active',
+                        collapsed: false,
+                        order: state.goals.length + 1
+                    });
+                    
+                    input.value = '';
+                    render();
+                }
+            }
+            
+            // ===== INIT =====
+            function init() {
+                ['goalsSection', 'goalsSectionInline'].forEach(id => {
+                    const section = document.getElementById(id);
+                    if (section) {
+                        section.addEventListener('click', handleClick);
+                        section.addEventListener('blur', handleBlur, true);
+                        section.addEventListener('keydown', handleKeydown);
+                    }
+                });
+                
+                const quickInput = document.getElementById('goalQuickInput');
+                if (quickInput) {
+                    quickInput.addEventListener('keydown', handleQuickAdd);
+                }
+                
+                const quickBtn = document.getElementById('goalQuickAddBtn');
+                if (quickBtn) {
+                    quickBtn.addEventListener('click', () => {
+                        handleQuickAdd({ key: 'Enter' });
+                    });
+                }
+                
+                render();
+            }
+            
+            // Run on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+        </script>
+        
+        <!-- APPROACH 1: Sidebar Tree -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach 1: Sidebar Tree + Breadcrumb</div>
+                <div class="mockup-badge badge-balanced">Balanced</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Classic hierarchy view.</strong> Left sidebar shows goals/projects as a tree. 
+                    Main pane shows tasks for selected node. Breadcrumb for navigation.
+                </div>
+                
+                <div class="approach1">
+                    <div class="sidebar">
+                        <div class="sidebar-title">Goals</div>
+                        
+                        <div class="tree-item tree-goal active">
+                            <span class="tree-arrow">▾</span>
+                            🎯 Career Growth
+                            <span class="tree-progress">62%</span>
+                        </div>
+                        <div class="tree-item tree-project active">
+                            📁 Auth System Overhaul
+                        </div>
+                        <div class="tree-item tree-project">
+                            📁 Learn Rust
+                        </div>
+                        
+                        <div class="tree-item tree-goal">
+                            <span class="tree-arrow">▸</span>
+                            🎯 Health & Fitness
+                            <span class="tree-progress">45%</span>
+                        </div>
+                        
+                        <div class="tree-item tree-goal">
+                            <span class="tree-arrow">▸</span>
+                            🎯 Ship Product v2
+                            <span class="tree-progress">78%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="main-pane">
+                        <div class="breadcrumb">
+                            <span>Career Growth</span>
+                            <span class="breadcrumb-sep">/</span>
+                            <span>Auth System Overhaul</span>
+                        </div>
+                        
+                        <div class="progress-header">
+                            <span>Progress:</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 62%"></div>
+                            </div>
+                            <span class="progress-pct">62%</span>
+                            <span class="momentum">↑ +8% this week</span>
+                        </div>
+                        
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-check done"></div>
+                                <div class="task-priority priority-high"></div>
+                                <div class="task-text done">Review JWT implementation</div>
+                                <div class="task-source slack">Slack</div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-high"></div>
+                                <div class="task-text">Refactor login flow</div>
+                                <div class="task-source email">Email</div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-medium"></div>
+                                <div class="task-text">Add OAuth2 support</div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-low"></div>
+                                <div class="task-text">Write auth documentation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Hierarchy always visible</li>
+                            <li>Easy to navigate with breadcrumb</li>
+                            <li>Familiar pattern</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Can feel "admin-heavy"</li>
+                            <li>Risk of over-organizing</li>
+                            <li>Takes screen space</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH 2: Zoomable List -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach 2: Zoomable Single List</div>
+                <div class="mockup-badge badge-simple">Simplest</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Stay in one list, zoom by scope.</strong> Hierarchy exists as filter chips. 
+                    Tasks show parent context. No sidebar—just scope + list.
+                </div>
+                
+                <div class="approach2">
+                    <div class="scope-bar">
+                        <span class="scope-label">Scope:</span>
+                        <div class="scope-chip">
+                            🎯 Career Growth
+                            <span class="close">×</span>
+                        </div>
+                        <div class="scope-chip">
+                            📁 Auth System
+                            <span class="close">×</span>
+                        </div>
+                        <div class="scope-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 62%"></div>
+                            </div>
+                            <span class="progress-pct">62%</span>
+                            <span class="momentum">↑ +8%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-list">
+                        <div class="task-item-wrap">
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-high"></div>
+                                <div class="task-text">Refactor login flow</div>
+                                <div class="task-source email">Email</div>
+                            </div>
+                        </div>
+                        <div class="task-item-wrap">
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-medium"></div>
+                                <div class="task-text">Add OAuth2 support</div>
+                            </div>
+                        </div>
+                        <div class="task-item-wrap">
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-low"></div>
+                                <div class="task-text">Write auth documentation</div>
+                            </div>
+                        </div>
+                        <div class="task-item-wrap">
+                            <div class="task-item">
+                                <div class="task-check"></div>
+                                <div class="task-priority priority-medium"></div>
+                                <div class="task-text">Complete Rust chapter 3</div>
+                            </div>
+                            <div class="task-context">
+                                <span>Career Growth</span> → Learn Rust
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pulse-strip">
+                        <span class="pulse-label">Pulse:</span>
+                        <div class="pulse-item pulse-up">Career ↑ +8</div>
+                        <div class="pulse-item pulse-down">Health ↓ -2</div>
+                        <div class="pulse-item pulse-flat">Product → 0</div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Least overwhelming</li>
+                            <li>Hierarchy is metadata, not structure</li>
+                            <li>Fast scope switching</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>No at-a-glance goal map</li>
+                            <li>Needs good search/jump UX</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH 3: Daily Focus Home -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach 3: Daily Focus + Goal Scorecards</div>
+                <div class="mockup-badge badge-recommended">Recommended</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Morning-first design.</strong> Home = Today's focus + Goal scorecards + Inbox triage.
+                    Answers "What's next?" and "How am I doing?" immediately.
+                </div>
+                
+                <div class="approach3">
+                    <div class="focus-section">
+                        <div class="section-header">
+                            <span>Today's Focus</span>
+                            <span class="section-count">4 tasks</span>
+                        </div>
+                        
+                        <div class="focus-task high">
+                            <div class="focus-task-main">
+                                <div class="task-check"></div>
+                                Refactor login flow
+                                <div class="task-source email">Email</div>
+                            </div>
+                            <div class="focus-task-context">
+                                <span class="goal">Career Growth</span> → <span class="project">Auth System</span>
+                            </div>
+                        </div>
+                        
+                        <div class="focus-task medium">
+                            <div class="focus-task-main">
+                                <div class="task-check"></div>
+                                Review Sarah's PR
+                                <div class="task-source slack">Slack</div>
+                            </div>
+                            <div class="focus-task-context">
+                                <span class="goal">Ship Product v2</span> → <span class="project">Code Reviews</span>
+                            </div>
+                        </div>
+                        
+                        <div class="focus-task">
+                            <div class="focus-task-main">
+                                <div class="task-check"></div>
+                                30 min workout
+                            </div>
+                            <div class="focus-task-context">
+                                <span class="goal">Health & Fitness</span> → <span class="project">Daily Habits</span> • 🔄 Recurring
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="focus-section">
+                        <div class="section-header">
+                            <span>Goal Scorecards</span>
+                            <span class="section-count">3 active</span>
+                        </div>
+                        
+                        <div class="goal-cards">
+                            <div class="goal-card">
+                                <div class="goal-card-header">
+                                    <div class="goal-name">🎯 Career Growth</div>
+                                    <div class="goal-momentum pulse-up">↑ +8%</div>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="goal-progress-bar">
+                                        <div class="goal-progress-fill" style="width: 62%"></div>
+                                    </div>
+                                    <div class="goal-progress-text">62% • 2 projects active</div>
+                                </div>
+                                <div class="goal-next">
+                                    Next: <strong>Refactor login flow</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="goal-card">
+                                <div class="goal-card-header">
+                                    <div class="goal-name">🎯 Ship Product v2</div>
+                                    <div class="goal-momentum pulse-up">↑ +5%</div>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="goal-progress-bar">
+                                        <div class="goal-progress-fill" style="width: 78%"></div>
+                                    </div>
+                                    <div class="goal-progress-text">78% • 3 projects active</div>
+                                </div>
+                                <div class="goal-next">
+                                    Next: <strong>Review Sarah's PR</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="goal-card">
+                                <div class="goal-card-header">
+                                    <div class="goal-name">🎯 Health & Fitness</div>
+                                    <div class="goal-momentum pulse-down">↓ -2%</div>
+                                </div>
+                                <div class="goal-progress">
+                                    <div class="goal-progress-bar">
+                                        <div class="goal-progress-fill" style="width: 45%"></div>
+                                    </div>
+                                    <div class="goal-progress-text">45% • 2 stale tasks</div>
+                                </div>
+                                <div class="goal-next">
+                                    Next: <strong>30 min workout</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="focus-section">
+                        <div class="section-header">
+                            <span>Inbox (Triage)</span>
+                            <span class="section-count">7 items</span>
+                        </div>
+                        
+                        <div class="inbox-section">
+                            <div class="inbox-item slack">
+                                <span class="inbox-icon">#</span>
+                                Slack
+                                <span class="inbox-count">3</span>
+                            </div>
+                            <div class="inbox-item email">
+                                <span class="inbox-icon">✉</span>
+                                Email
+                                <span class="inbox-count">2</span>
+                            </div>
+                            <div class="inbox-item meeting">
+                                <span class="inbox-icon">📅</span>
+                                Meetings
+                                <span class="inbox-count">2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Best morning workflow</li>
+                            <li>Answers "What's next?" immediately</li>
+                            <li>Progress is visible & meaningful</li>
+                            <li>Integrates recurring + capture</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Opinionated (requires focus cap)</li>
+                            <li>More complex to build</li>
+                            <li>Needs secondary "explorer" view</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== NEW INTEGRATED APPROACHES (A-E) ===== -->
+        <!-- These approaches better integrate with task-no-jutsu.html's compact, micro-control design -->
+        
+        <div style="margin: 40px 0 20px; text-align: center;">
+            <div style="font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">New Integrated Approaches</div>
+            <div style="font-size: 9px; color: var(--text-dim);">Designed to match task-no-jutsu's compact, popover-based UX patterns</div>
+        </div>
+        
+        <!-- APPROACH A: Mini-Status Metadata -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach A: Goal/Project as Mini-Status</div>
+                <div class="mockup-badge badge-simple">S-M Effort</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Reuses existing mini-status pattern.</strong> Add a tiny chip on each task row for parent (goal/project). 
+                    Clicking opens the same popover menu style already used for status controls.
+                </div>
+                
+                <div class="approach-a" style="min-height: 200px;">
+                    <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 10px;">Task Row with Mini-Status Parent Control</div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <!-- Task with parent set -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--high);"></div>
+                            <div style="flex: 1;">Refactor login flow</div>
+                            <!-- Mini-status for parent -->
+                            <div style="display: flex; align-items: center; gap: 3px; padding: 2px 5px; background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 2px; font-size: 7px; color: var(--accent); cursor: pointer;">
+                                <span style="font-size: 6px;">G</span>
+                                <span>Career</span>
+                                <span style="opacity: 0.5;">›</span>
+                                <span>Auth</span>
+                            </div>
+                            <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--high);">EMAIL</div>
+                        </div>
+                        
+                        <!-- Task without parent (unassigned) -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--medium);"></div>
+                            <div style="flex: 1;">Review Sarah's PR</div>
+                            <!-- Mini-status unset -->
+                            <div style="display: flex; align-items: center; gap: 3px; padding: 2px 5px; border: 1px dashed var(--border); border-radius: 2px; font-size: 7px; color: var(--text-dim); cursor: pointer;">
+                                <span style="font-size: 6px;">G</span>
+                                <span>+ assign</span>
+                            </div>
+                            <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--accent);">SLACK</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Popover mockup -->
+                    <div style="margin-top: 16px; display: flex; gap: 12px; align-items: flex-start;">
+                        <div style="font-size: 8px; color: var(--text-dim); padding-top: 4px;">↳ Click opens:</div>
+                        <div style="width: 160px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                            <div style="padding: 6px 8px; font-size: 7px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); border-bottom: 1px solid var(--border);">Select Parent</div>
+                            <div style="padding: 4px;">
+                                <div style="padding: 4px 6px; font-size: 9px; border-radius: 2px; cursor: pointer; background: var(--accent-dim); color: var(--accent);">Career Growth › Auth System</div>
+                                <div style="padding: 4px 6px; font-size: 9px; border-radius: 2px; cursor: pointer;">Career Growth › Learn Rust</div>
+                                <div style="padding: 4px 6px; font-size: 9px; border-radius: 2px; cursor: pointer;">Ship Product › Code Reviews</div>
+                                <div style="padding: 4px 6px; font-size: 9px; border-radius: 2px; cursor: pointer; color: var(--text-dim); border-top: 1px solid var(--border); margin-top: 4px;">+ Create new project</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Reuses existing mini-status + popover pattern</li>
+                            <li>Keeps rows compact</li>
+                            <li>In-place editing, no navigation</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Row can get crowded with many controls</li>
+                            <li>No overview of all goals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH B: Context Breadcrumb in Top Strip -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach B: Context Breadcrumb in Top Strip</div>
+                <div class="mockup-badge badge-simple">S Effort</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Scope without a sidebar.</strong> Add a breadcrumb chip area in the existing compact top strip. 
+                    Works with existing filters. <kbd>Esc</kbd> clears scope.
+                </div>
+                
+                <div class="approach-b" style="min-height: 180px;">
+                    <!-- Top strip mockup matching task-no-jutsu style -->
+                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--surface); border-radius: 3px; font-size: 9px; margin-bottom: 12px; border-bottom: 1px solid var(--border);">
+                        <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim);">Scope:</div>
+                        <div style="display: flex; align-items: center; gap: 3px; padding: 2px 6px; background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); font-size: 8px;">
+                            Career Growth
+                            <span style="opacity: 0.5; cursor: pointer;">×</span>
+                        </div>
+                        <div style="color: var(--border);">›</div>
+                        <div style="display: flex; align-items: center; gap: 3px; padding: 2px 6px; background: rgba(103,232,249,0.15); border: 1px solid var(--low); border-radius: 2px; color: var(--low); font-size: 8px;">
+                            Auth System
+                            <span style="opacity: 0.5; cursor: pointer;">×</span>
+                        </div>
+                        <div style="margin-left: auto; font-size: 8px; color: var(--text-dim);"><kbd style="padding: 1px 3px; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; font-size: 7px;">Esc</kbd> clear</div>
+                    </div>
+                    
+                    <!-- Compact task list -->
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--high);"></div>
+                            <div style="flex: 1;">Refactor login flow</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--medium);"></div>
+                            <div style="flex: 1;">Add OAuth2 support</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--low);"></div>
+                            <div style="flex: 1;">Write auth documentation</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 12px; font-size: 8px; color: var(--text-dim);">
+                        ↳ Click chips to open goal/project selector popover
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Integrates with existing top strip</li>
+                            <li>Works with priority/stale/quadrant filters</li>
+                            <li>No new layout, just navigation state</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>No at-a-glance goal progress</li>
+                            <li>Need to click to see hierarchy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH C: Collapsible Group Headers -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach C: Collapsible Group Headers</div>
+                <div class="mockup-badge badge-balanced">M Effort</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Single list with inline hierarchy.</strong> Collapsible headers group tasks by goal/project. 
+                    Uses micro-label typography and existing progress bar style.
+                </div>
+                
+                <div class="approach-c" style="min-height: 280px;">
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <!-- Goal header -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); cursor: pointer;">
+                            <span style="font-size: 7px;">▾</span>
+                            Goal: Career Growth
+                            <div style="width: 40px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden;">
+                                <div style="width: 62%; height: 100%; background: var(--accent);"></div>
+                            </div>
+                            <span style="font-size: 7px; color: var(--text-dim);">62%</span>
+                        </div>
+                        
+                        <!-- Project header (indented) -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 16px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--low); cursor: pointer;">
+                            <span style="font-size: 7px;">▾</span>
+                            Project: Auth System
+                            <span style="font-size: 7px; color: var(--text-dim);">(3)</span>
+                        </div>
+                        
+                        <!-- Tasks (more indented) -->
+                        <div style="margin-left: 24px; display: flex; flex-direction: column; gap: 3px;">
+                            <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                                <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--high);"></div>
+                                <div style="flex: 1;">Refactor login flow</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                                <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--medium);"></div>
+                                <div style="flex: 1;">Add OAuth2 support</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Another project (collapsed) -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 16px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); cursor: pointer; margin-top: 4px;">
+                            <span style="font-size: 7px;">▸</span>
+                            Project: Learn Rust
+                            <span style="font-size: 7px; color: var(--text-dim);">(2)</span>
+                        </div>
+                        
+                        <!-- Another goal (collapsed) -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); cursor: pointer; margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px;">
+                            <span style="font-size: 7px;">▸</span>
+                            Goal: Health & Fitness
+                            <div style="width: 40px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden;">
+                                <div style="width: 45%; height: 100%; background: var(--high);"></div>
+                            </div>
+                            <span style="font-size: 7px;">45%</span>
+                            <span style="font-size: 7px; color: var(--high);">↓</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Preserves "one list" mental model</li>
+                            <li>Progress visible inline</li>
+                            <li>Uses existing dense typography</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Can get long with many goals</li>
+                            <li>Scroll position management needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH D: Goal Lens Mode -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach D: Goal Lens Mode (Overlay)</div>
+                <div class="mockup-badge badge-balanced">M Effort</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Temporary overlay, not permanent chrome.</strong> Header button toggles a "Lens" panel 
+                    (scaled-up popover) showing goals with stats. Select to set scope, then return to list.
+                </div>
+                
+                <div class="approach-d" style="min-height: 260px; position: relative;">
+                    <!-- Header with lens button -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; background: var(--surface); border-radius: 3px; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <div style="width: 6px; height: 6px; background: var(--accent); border-radius: 1px;"></div>
+                            <span style="font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);">Task no Jutsu</span>
+                        </div>
+                        <div style="display: flex; gap: 4px;">
+                            <div style="padding: 3px 6px; background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 2px; font-size: 8px; color: var(--accent); cursor: pointer;">🎯 Goals</div>
+                            <div style="padding: 3px 6px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 2px; font-size: 8px; color: var(--text-dim);">+ Add</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lens overlay panel -->
+                    <div style="position: absolute; top: 36px; right: 8px; width: 280px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); z-index: 10;">
+                        <div style="padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent);">Goal Lens</span>
+                            <span style="font-size: 8px; color: var(--text-dim); cursor: pointer;">× close</span>
+                        </div>
+                        
+                        <!-- Search -->
+                        <div style="padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                            <div style="padding: 4px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; font-size: 9px; color: var(--text-dim);">Search goals...</div>
+                        </div>
+                        
+                        <!-- Goal items -->
+                        <div style="padding: 6px;">
+                            <div style="padding: 8px; background: var(--surface-alt); border-radius: 3px; margin-bottom: 4px; cursor: pointer; border-left: 2px solid var(--accent);">
+                                <div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px;">
+                                    <span>Career Growth</span>
+                                    <span style="color: var(--accent); font-size: 9px;">↑ +8%</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <div style="flex: 1; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden;">
+                                        <div style="width: 62%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                    <span style="font-size: 8px; color: var(--text-dim);">62%</span>
+                                </div>
+                                <div style="font-size: 8px; color: var(--text-dim); margin-top: 4px;">2 projects • 5 tasks</div>
+                            </div>
+                            
+                            <div style="padding: 8px; background: var(--bg); border-radius: 3px; margin-bottom: 4px; cursor: pointer;">
+                                <div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px;">
+                                    <span>Ship Product v2</span>
+                                    <span style="color: var(--accent); font-size: 9px;">↑ +5%</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <div style="flex: 1; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden;">
+                                        <div style="width: 78%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                    <span style="font-size: 8px; color: var(--text-dim);">78%</span>
+                                </div>
+                            </div>
+                            
+                            <div style="padding: 8px; background: var(--bg); border-radius: 3px; cursor: pointer;">
+                                <div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px;">
+                                    <span>Health & Fitness</span>
+                                    <span style="color: var(--high); font-size: 9px;">↓ -2%</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <div style="flex: 1; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden;">
+                                        <div style="width: 45%; height: 100%; background: var(--high);"></div>
+                                    </div>
+                                    <span style="font-size: 8px; color: var(--text-dim);">45%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dimmed task list behind -->
+                    <div style="opacity: 0.3; display: flex; flex-direction: column; gap: 4px;">
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="flex: 1;">Refactor login flow</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="flex: 1;">Review Sarah's PR</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>No permanent sidebar stealing width</li>
+                            <li>Goal overview on demand</li>
+                            <li>Matches existing popover language</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Extra click to access</li>
+                            <li>Not persistent if you want constant view</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- APPROACH E: Hover-Reveal Parent Badge -->
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="mockup-title">Approach E: Hover-Reveal Parent Badge</div>
+                <div class="mockup-badge badge-simple">S Effort</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-desc">
+                    <strong>Zero clutter by default.</strong> Tasks look identical to current design. 
+                    On hover/focus, reveal a dim parent context line below task text. Click to edit via popover.
+                </div>
+                
+                <div class="approach-e" style="min-height: 200px;">
+                    <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 10px;">Default state (no hover)</div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--high);"></div>
+                            <div style="flex: 1;">Refactor login flow</div>
+                            <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--high);">EMAIL</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--medium);"></div>
+                            <div style="flex: 1;">Review Sarah's PR</div>
+                            <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--accent);">SLACK</div>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 10px;">On hover/focus (context revealed)</div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <!-- Hovered task -->
+                        <div style="background: var(--surface); border-radius: 3px; border: 1px solid var(--accent-dim);">
+                            <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: 10px;">
+                                <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                                <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--high);"></div>
+                                <div style="flex: 1;">Refactor login flow</div>
+                                <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--high);">EMAIL</div>
+                            </div>
+                            <!-- Revealed context line -->
+                            <div style="padding: 4px 8px 6px 27px; font-size: 8px; color: var(--text-dim); cursor: pointer; border-top: 1px dashed var(--border);">
+                                <span style="color: var(--accent);">Career Growth</span>
+                                <span style="color: var(--border);"> → </span>
+                                <span style="color: var(--low);">Auth System</span>
+                                <span style="margin-left: 8px; font-size: 7px; opacity: 0.6;">click to edit</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Non-hovered task -->
+                        <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--surface); border-radius: 3px; font-size: 10px;">
+                            <div style="width: 10px; height: 10px; border: 1px solid var(--border); border-radius: 2px;"></div>
+                            <div style="width: 5px; height: 5px; border-radius: 50%; background: var(--medium);"></div>
+                            <div style="flex: 1;">Review Sarah's PR</div>
+                            <div style="font-size: 7px; padding: 2px 4px; background: var(--surface-alt); border-radius: 2px; color: var(--accent);">SLACK</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <div class="pros-title">✓ Pros</div>
+                        <ul>
+                            <li>Matches existing hover-reveal pattern (urgency/stale)</li>
+                            <li>Zero visual clutter by default</li>
+                            <li>Doesn't fight timers, importance, quadrant</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">✗ Cons</div>
+                        <ul>
+                            <li>Must hover to see hierarchy</li>
+                            <li>No batch overview of all parents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">Implementation Effort</div>
+            <div class="legend-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="legend-item">
+                    <div class="legend-label">Approach 1</div>
+                    <div class="legend-value"><span class="effort-badge effort-m">M (3-6h)</span> Sidebar + tree</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach 2</div>
+                    <div class="legend-value"><span class="effort-badge effort-s">S (1-3h)</span> Scope bar</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach 3</div>
+                    <div class="legend-value"><span class="effort-badge effort-l">L (1-2d)</span> Daily focus home</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach A</div>
+                    <div class="legend-value"><span class="effort-badge effort-s">S-M</span> Mini-status chip</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach B</div>
+                    <div class="legend-value"><span class="effort-badge effort-s">S (1-3h)</span> Top strip crumbs</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach C</div>
+                    <div class="legend-value"><span class="effort-badge effort-m">M (3-6h)</span> Collapsible groups</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach D</div>
+                    <div class="legend-value"><span class="effort-badge effort-m">M (3-6h)</span> Goal lens overlay</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Approach E</div>
+                    <div class="legend-value"><span class="effort-badge effort-s">S (1-3h)</span> Hover-reveal</div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 9px; color: var(--text-dim);">
+                <strong style="color: var(--accent);">Recommendation:</strong> Combine <strong>B + E</strong> — breadcrumb chips in top strip for navigation + hover-reveal parent context on tasks. Adds hierarchy without disrupting compact aesthetic.
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

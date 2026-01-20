@@ -1,0 +1,21 @@
+{
+  "name": "Task no Jutsu",
+  "short_name": "TaskNoJutsu",
+  "description": "Naruto-themed productivity dashboard",
+  "start_url": "./task-no-jutsu.html",
+  "display": "standalone",
+  "background_color": "#0b0b0f",
+  "theme_color": "#6ee7b7",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
